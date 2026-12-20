@@ -90,8 +90,8 @@ Cross-Origin-Embedder-Policy: credentialless
 ```
 
 Les fichiers `site/worker.js`, `site/site-id.txt` et `sites-manifest.json`
-servent au déploiement actuel sur Freebuff Sites. Ils ne sont pas utiles
-ailleurs.
+servent au déploiement actuel sur [Freebuff](https://freebuff.com/?ref=ref-ed76c375-d191-4998-b6d6-519d7406b506&via=rewards_link)
+Sites. Ils ne sont pas utiles ailleurs.
 
 ## Structure du projet
 
@@ -150,3 +150,9 @@ gardent leurs propres licences :
 
 Photos d'exemple : Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0),
 Acarpentier (CC BY 3.0) — via Wikimedia Commons.
+
+## Remerciements
+
+Merci à [Freebuff](https://freebuff.com/?ref=ref-ed76c375-d191-4998-b6d6-519d7406b506&via=rewards_link),
+à l'origine de la création de cette application : l'idée, le code et les
+améliorations ont été réalisés avec Freebuff.
