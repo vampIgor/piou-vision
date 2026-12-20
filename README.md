@@ -33,8 +33,7 @@ autres (par exemple, sans la brique de repérage, Piou analyse toute la photo).
 
 ## En ligne
 
-- Démo actuelle : <https://piou-oiseaux-lg2v6t.freebuff.site>
-- GitHub Pages (après fusion sur `main`) : <https://vampigor.github.io/piou-vision/>
+Démo : <https://vampigor.github.io/piou-vision/>
 
 Au premier lancement, le navigateur télécharge les modèles (environ 135 Mo)
 depuis Hugging Face. Le moteur wasm (environ 26 Mo) vient de jsDelivr. Ils
