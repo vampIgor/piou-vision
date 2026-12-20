@@ -13,8 +13,9 @@ const ISSUE_URL = 'https://github.com/vampIgor/piou-vision/issues/new?template=b
 
 function issueUrl(detail) {
   if (!detail) return ISSUE_URL;
-  const body = `Décris ce qui s’est passé (photo, navigateur, etc.) :\n\n\n\n---\nDétail technique : ${detail}`;
-  return `${ISSUE_URL}&body=${encodeURIComponent(body)}`;
+  // Les formulaires de ticket GitHub préremplissent un champ par son id
+  // (ici « probleme ») ; le paramètre « body » y est ignoré.
+  return `${ISSUE_URL}&probleme=${encodeURIComponent(`Détail technique : ${detail}`)}`;
 }
 
 // Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits) :
