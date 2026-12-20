@@ -10,8 +10,15 @@ import bioclipSpecies from './data/bioclipSpecies.json';
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
-if (typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 1) {
-  env.backends.onnx.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency);
+if (typeof navigator !== 'undefined') {
+  // Le wasm multi-thread a besoin de SharedArrayBuffer, donc d'une page isolée
+  // (crossOriginIsolated). Sans isolation, on reste sur un seul thread : plus lent,
+  // mais l'analyse fonctionne quand même.
+  const isolated = globalThis.crossOriginIsolated === true;
+  env.backends.onnx.wasm.numThreads =
+    isolated && navigator.hardwareConcurrency > 1
+      ? Math.min(4, navigator.hardwareConcurrency)
+      : 1;
 }
 // Le moteur wasm d'ONNX Runtime pèse 26 Mo, au-dessus de la limite de 25 Mo par
 // fichier des hébergeurs statiques : on le charge depuis jsDelivr (version figée,
@@ -26,7 +33,7 @@ env.backends.onnx.wasm.wasmPaths = {
 const DETECTOR_MODEL = 'Xenova/yolos-tiny';
 const CLASSIFIER_MODEL = 'chriamue/bird-species-classifier';
 const BIOCLIP_VISION_MODEL = 'TomHarteveld/bioclip-vision-onnx';
-const BIOCLIP_EMBEDDINGS_URL = '/models/bioclip-species.bin';
+const BIOCLIP_EMBEDDINGS_URL = `${import.meta.env.BASE_URL}models/bioclip-species.bin`;
 const BIOCLIP_DIM = 512;
 // Échelle officielle de BioCLIP (logit_scale.exp() = 100) pour transformer
 // la similarité cosinus en probabilités.

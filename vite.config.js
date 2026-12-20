@@ -9,6 +9,9 @@ const isolationHeaders = {
 };
 
 export default defineConfig({
+  // Chemins relatifs : le site fonctionne à la racine d'un domaine (Freebuff Sites)
+  // comme dans un sous-dossier (GitHub Pages : /piou-vision/).
+  base: './',
   plugins: [
     react(),
     {
