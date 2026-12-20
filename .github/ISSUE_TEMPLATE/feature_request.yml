@@ -1,0 +1,25 @@
+name: Proposer une évolution
+description: Suggérer une amélioration ou une nouvelle idée pour Piou.
+title: "[Évolution] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de proposer une amélioration pour Piou !
+        Décris simplement ton idée. **N'ajoute pas d'information personnelle** dans ce ticket : il est public.
+  - type: textarea
+    id: idee
+    attributes:
+      label: Idée
+      description: Que voudrais-tu ajouter ou changer sur Piou ?
+      placeholder: ex. pouvoir trier les oiseaux par famille, ajouter le nom latin sous le nom français…
+    validations:
+      required: true
+  - type: textarea
+    id: utilite
+    attributes:
+      label: Pourquoi ce serait utile
+      description: Quel besoin ou quelle difficulté cela résout-il pour toi ?
+      placeholder: ex. je voudrais retrouver plus vite un oiseau déjà identifié.
+    validations:
+      required: true
