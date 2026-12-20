@@ -153,6 +153,13 @@ export default function Credits() {
 
       <div className="info-actions">
         <a href="#/reconnaissance">Comment Piou reconnaît un oiseau</a>
+        <a
+          href="https://github.com/vampIgor/piou-vision/issues/new"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Signaler un problème
+        </a>
         <a href="#/">Retour à Piou</a>
       </div>
     </article>

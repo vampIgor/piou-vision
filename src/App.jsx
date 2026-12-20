@@ -8,6 +8,14 @@ import Credits from './Credits.jsx';
 const MAX_BYTES = 25 * 1024 * 1024;
 // Nombre d'identifications gardées dans l'historique (vignettes de droite).
 const HISTORY_LIMIT = 10;
+// Nouveau ticket dans le dépôt GitHub du projet.
+const ISSUE_URL = 'https://github.com/vampIgor/piou-vision/issues/new';
+
+function issueUrl(detail) {
+  if (!detail) return ISSUE_URL;
+  const body = `Décris ce qui s’est passé (photo, navigateur, etc.) :\n\n\n\n---\nDétail technique : ${detail}`;
+  return `${ISSUE_URL}?body=${encodeURIComponent(body)}`;
+}
 
 // Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits) :
 // pas de serveur à configurer, GitHub Pages les sert sans règle spéciale.
@@ -131,6 +139,12 @@ function ErrorBubble({ message }) {
     <div className="bubble bot error-bubble" role="alert">
       <p>{message.text}</p>
       {message.detail ? <p className="error-detail">Détail technique&nbsp;: {message.detail}</p> : null}
+      <p className="error-report">
+        Un souci&nbsp;?{' '}
+        <a href={issueUrl(message.detail)} target="_blank" rel="noreferrer">
+          Signaler le problème sur GitHub
+        </a>
+      </p>
     </div>
   );
 }
@@ -809,6 +823,10 @@ export default function App() {
             <a href="#/reconnaissance">Comment Piou reconnaît un oiseau</a>
             <span aria-hidden="true">·</span>
             <a href="#/credits">Crédits et licences</a>
+            <span aria-hidden="true">·</span>
+            <a href={ISSUE_URL} target="_blank" rel="noreferrer">
+              Signaler un problème
+            </a>
           </nav>
           <p>
             Détecteur YOLOS-tiny · BioCLIP (995 espèces) + EfficientNet (525 espèces) · tes
