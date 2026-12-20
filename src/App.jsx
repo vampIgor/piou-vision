@@ -2,8 +2,19 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { analysePhoto, preloadModels, subscribeModelStatus } from './birdEngine.js';
 import { SAMPLES, SAMPLE_CREDITS } from './data/samples.js';
 import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
+import HowItWorks from './HowItWorks.jsx';
+import Credits from './Credits.jsx';
 
 const MAX_BYTES = 25 * 1024 * 1024;
+
+// Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits) :
+// pas de serveur à configurer, GitHub Pages les sert sans règle spéciale.
+function pageFromHash() {
+  const name = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+  if (name === 'reconnaissance') return 'reconnaissance';
+  if (name === 'credits') return 'credits';
+  return 'chat';
+}
 const BIRD_COLORS = ['#dd7a3d', '#2f8a7c', '#a4508b'];
 
 const toPercent = (score) => Math.round(score * 100);
@@ -362,6 +373,7 @@ function QualityChip({ status }) {
 }
 
 export default function App() {
+  const [page, setPage] = useState(pageFromHash);
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -382,6 +394,16 @@ export default function App() {
     const unsubscribe = subscribeModelStatus(setModelStatus);
     preloadModels();
     return unsubscribe;
+  }, []);
+
+  // Navigation entre la discussion et les pages d'information (ancre #/...).
+  useEffect(() => {
+    const onHashChange = () => {
+      setPage(pageFromHash());
+      setDragging(false);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
   const makeProgress = useCallback((botId) => {
@@ -572,8 +594,9 @@ export default function App() {
     [makeProgress]
   );
 
-  // Coller une image avec Ctrl + V.
+  // Coller une image avec Ctrl + V (seulement sur la page de discussion).
   useEffect(() => {
+    if (page !== 'chat') return undefined;
     const onPaste = (event) => {
       const items = event.clipboardData?.items || [];
       for (const item of items) {
@@ -589,7 +612,7 @@ export default function App() {
     };
     window.addEventListener('paste', onPaste);
     return () => window.removeEventListener('paste', onPaste);
-  }, [handleFile]);
+  }, [handleFile, page]);
 
   const hasFiles = (event) =>
     Array.from(event.dataTransfer?.types || []).includes('Files');
@@ -634,15 +657,14 @@ export default function App() {
 
   return (
     <div
-      className={`app${dragging ? ' is-dragging' : ''}`}
-      onDragEnter={onDragEnter}
-      onDragOver={onDragOver}
-      onDragLeave={onDragLeave}
-      onDrop={onDrop}
+      className={`app${dragging && page === 'chat' ? ' is-dragging' : ''}`}
+      {...(page === 'chat'
+        ? { onDragEnter, onDragOver, onDragLeave, onDrop }
+        : {})}
     >
       <div className="shell">
         <header className="topbar">
-          <div className="brand">
+          <a className="brand" href="#/" title="Revenir à Piou">
             <span className="logo" aria-hidden="true">
               <BirdIcon />
             </span>
@@ -650,7 +672,7 @@ export default function App() {
               <h1>Piou</h1>
               <p>Ton guide des oiseaux en photo</p>
             </div>
-          </div>
+          </a>
           <div className="topbar-tools">
             <QualityChip status={modelStatus} />
             <span className="privacy" title="Les photos ne quittent pas ton appareil.">
@@ -660,7 +682,8 @@ export default function App() {
           </div>
         </header>
 
-        <main className="panel">
+        {page === 'chat' ? (
+          <main className="panel">
           <div className="chat">
             <WelcomeCard onPick={handleSample} busy={busy} />
             {messages.map((message) => (
@@ -699,9 +722,19 @@ export default function App() {
             </button>
             <p className="hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
           </div>
-        </main>
+          </main>
+        ) : (
+          <main className="panel page-panel">
+            {page === 'reconnaissance' ? <HowItWorks /> : <Credits />}
+          </main>
+        )}
 
         <footer className="footnote">
+          <nav className="foot-links" aria-label="Informations">
+            <a href="#/reconnaissance">Comment Piou reconnaît un oiseau</a>
+            <span aria-hidden="true">·</span>
+            <a href="#/credits">Crédits et licences</a>
+          </nav>
           <p>
             Détecteur YOLOS-tiny · BioCLIP (995 espèces) + EfficientNet (525 espèces) · tes
             photos restent sur ton appareil.
@@ -736,7 +769,7 @@ export default function App() {
         </footer>
       </div>
 
-      {dragging ? (
+      {dragging && page === 'chat' ? (
         <div className="drop-overlay" aria-hidden="true">
           <div className="drop-card">
             <ImageIcon />
