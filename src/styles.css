@@ -1361,6 +1361,108 @@ button:focus-visible {
   background: #d6e9df;
 }
 
+/* ---------- Formulaire de signalement (#/signaler) ---------- */
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 14px 0 4px;
+}
+
+.report-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.report-field label,
+.report-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.report-help {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.report-field select,
+.report-field textarea,
+.report-field input[type='file'] {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.report-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.report-field input[type='file'] {
+  font-size: 12.5px;
+  padding: 8px 10px;
+}
+
+.report-field select:focus-visible,
+.report-field textarea:focus-visible,
+.report-field input[type='file']:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.report-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.report-detail {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  word-break: break-word;
+  background: #f1ece1;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.report-error {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--danger);
+}
+
+.report-submit {
+  align-self: flex-start;
+}
+
+.report-done {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: var(--green-soft);
+  border: 1px solid rgba(47, 122, 95, 0.22);
+  border-radius: 16px;
+}
+
+.report-done h3 {
+  margin: 0 0 4px;
+}
+
+.report-done p {
+  margin: 0;
+}
+
 /* ---------- Dépôt de fichier ---------- */
 
 .drop-overlay {

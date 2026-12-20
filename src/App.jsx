@@ -4,27 +4,29 @@ import { SAMPLES, SAMPLE_CREDITS } from './data/samples.js';
 import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
 import HowItWorks from './HowItWorks.jsx';
 import Credits from './Credits.jsx';
+import ReportForm from './ReportForm.jsx';
 
 const MAX_BYTES = 25 * 1024 * 1024;
 // Nombre d'identifications gardées dans l'historique (vignettes de droite).
 const HISTORY_LIMIT = 10;
-// Nouveau ticket dans le dépôt GitHub du projet.
-const ISSUE_URL = 'https://github.com/vampIgor/piou-vision/issues/new?template=bug_report.yml';
 
-function issueUrl(detail) {
-  if (!detail) return ISSUE_URL;
-  // Les formulaires de ticket GitHub préremplissent un champ par son id
-  // (ici « probleme ») ; le paramètre « body » y est ignoré.
-  return `${ISSUE_URL}&probleme=${encodeURIComponent(`Détail technique : ${detail}`)}`;
+// Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits, #/signaler) :
+// pas de serveur à configurer, GitHub Pages les sert sans règle spéciale.
+const PAGES = ['reconnaissance', 'credits', 'signaler'];
+
+function routeFromHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [name, query = ''] = raw.split('?');
+  const key = name.toLowerCase();
+  return {
+    page: PAGES.includes(key) ? key : 'chat',
+    params: new URLSearchParams(query),
+  };
 }
 
-// Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits) :
-// pas de serveur à configurer, GitHub Pages les sert sans règle spéciale.
-function pageFromHash() {
-  const name = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-  if (name === 'reconnaissance') return 'reconnaissance';
-  if (name === 'credits') return 'credits';
-  return 'chat';
+// Lien vers le formulaire de signalement du site, avec le détail technique d'une erreur.
+function reportUrl(detail) {
+  return detail ? `#/signaler?detail=${encodeURIComponent(detail)}` : '#/signaler';
 }
 
 function topBirdLabel(result) {
@@ -142,9 +144,7 @@ function ErrorBubble({ message }) {
       {message.detail ? <p className="error-detail">Détail technique&nbsp;: {message.detail}</p> : null}
       <p className="error-report">
         Un souci&nbsp;?{' '}
-        <a href={issueUrl(message.detail)} target="_blank" rel="noreferrer">
-          Signaler le problème sur GitHub
-        </a>
+        <a href={reportUrl(message.detail)}>Signaler le problème</a>
       </p>
     </div>
   );
@@ -391,7 +391,8 @@ function QualityChip({ status }) {
 }
 
 export default function App() {
-  const [page, setPage] = useState(pageFromHash);
+  const [route, setRoute] = useState(routeFromHash);
+  const page = route.page;
   // Échange en cours : photo envoyée + bulle du bot (chargement, pas d'oiseau, erreur).
   const [exchange, setExchange] = useState(null);
   // Identifications terminées, de la plus récente à la plus ancienne (10 maximum).
@@ -422,7 +423,7 @@ export default function App() {
   // Navigation entre la discussion et les pages d'information (ancre #/...).
   useEffect(() => {
     const onHashChange = () => {
-      setPage(pageFromHash());
+      setRoute(routeFromHash());
       setDragging(false);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -815,7 +816,11 @@ export default function App() {
           </div>
         ) : (
           <main className="panel page-panel">
-            {page === 'reconnaissance' ? <HowItWorks /> : <Credits />}
+            {page === 'reconnaissance' ? <HowItWorks /> : null}
+            {page === 'credits' ? <Credits /> : null}
+            {page === 'signaler' ? (
+              <ReportForm key={route.params.toString()} params={route.params} />
+            ) : null}
           </main>
         )}
 
@@ -825,9 +830,9 @@ export default function App() {
             <span aria-hidden="true">·</span>
             <a href="#/credits">Crédits et licences</a>
             <span aria-hidden="true">·</span>
-            <a href={ISSUE_URL} target="_blank" rel="noreferrer">
-              Signaler un problème
-            </a>
+            <a href="#/signaler">Signaler un problème</a>
+            <span aria-hidden="true">·</span>
+            <a href="#/signaler?type=evolution">Proposer une évolution</a>
           </nav>
           <p>
             Détecteur YOLOS-tiny · BioCLIP (995 espèces) + EfficientNet (525 espèces) · tes

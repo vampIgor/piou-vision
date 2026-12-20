@@ -83,7 +83,7 @@ export default function Credits() {
       </p>
 
       <h3>API et services en ligne</h3>
-      <p>Piou contacte seulement ces services, et uniquement pour télécharger des fichiers&nbsp;:</p>
+      <p>Piou contacte seulement ces services&nbsp;:</p>
       <ul>
         <li>
           <strong>
@@ -104,15 +104,28 @@ export default function Credits() {
           (environ 26 Mo), dans une version figée.
         </li>
         <li>
+          <strong>
+            <a href="https://formsubmit.co" target="_blank" rel="noreferrer">
+              FormSubmit
+            </a>
+          </strong>
+          &nbsp;: utilisé seulement si tu envoies un message avec le{' '}
+          <a href="#/signaler">formulaire de signalement</a>. Ton message, la photo que tu ajoutes
+          éventuellement, ton navigateur et le détail technique sont alors transmis par e-mail à
+          l’auteur du site.
+        </li>
+        <li>
           <strong>Wikimedia Commons</strong>&nbsp;: source des trois photos d’exemple. Crédits&nbsp;:
           Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0) et Acarpentier (CC BY 3.0).
         </li>
       </ul>
       <div className="info-callout">
         <p>
-          <strong>Aucun service d’identification n’est appelé.</strong> Piou n’envoie ni ta photo,
-          ni un extrait, ni le résultat à un serveur. Il n’y a ni compte, ni cookie de suivi, ni
-          publicité. Une fois les modèles téléchargés, l’analyse fonctionne sans réseau.
+          <strong>Aucune photo d’identification n’est envoyée.</strong> Piou n’envoie ni ta photo,
+          ni un extrait, ni le résultat à un serveur pendant l’analyse. Seul le formulaire de
+          signalement, si tu l’utilises, envoie ton message et la photo que tu y ajoutes. Il n’y a
+          ni compte, ni cookie de suivi, ni publicité. Une fois les modèles téléchargés, l’analyse
+          fonctionne sans réseau.
         </p>
       </div>
 
@@ -153,13 +166,8 @@ export default function Credits() {
 
       <div className="info-actions">
         <a href="#/reconnaissance">Comment Piou reconnaît un oiseau</a>
-        <a
-          href="https://github.com/vampIgor/piou-vision/issues/new?template=bug_report.yml"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Signaler un problème
-        </a>
+        <a href="#/signaler">Signaler un problème</a>
+        <a href="#/signaler?type=evolution">Proposer une évolution</a>
         <a href="#/">Retour à Piou</a>
       </div>
     </article>
