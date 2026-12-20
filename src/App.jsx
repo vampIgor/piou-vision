@@ -6,6 +6,8 @@ import HowItWorks from './HowItWorks.jsx';
 import Credits from './Credits.jsx';
 
 const MAX_BYTES = 25 * 1024 * 1024;
+// Nombre d'identifications gardées dans l'historique (vignettes de droite).
+const HISTORY_LIMIT = 10;
 
 // Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits) :
 // pas de serveur à configurer, GitHub Pages les sert sans règle spéciale.
@@ -15,6 +17,12 @@ function pageFromHash() {
   if (name === 'credits') return 'credits';
   return 'chat';
 }
+
+function topBirdLabel(result) {
+  const top = result?.birds?.[0]?.predictions?.[0];
+  return top ? top.fr || top.en || top.sci || 'Oiseau' : 'Oiseau';
+}
+
 const BIRD_COLORS = ['#dd7a3d', '#2f8a7c', '#a4508b'];
 
 const toPercent = (score) => Math.round(score * 100);
@@ -99,7 +107,7 @@ function PendingBubble({ message }) {
   );
 }
 
-function NoBirdBubble({ message, busy, onRetry }) {
+function NoBirdBubble({ busy, onRetry }) {
   return (
     <div className="bubble bot nobird-bubble">
       <div className="nobird-title">
@@ -110,12 +118,7 @@ function NoBirdBubble({ message, busy, onRetry }) {
         L’oiseau est peut-être trop petit, trop loin ou dans l’ombre. Essaie avec une photo plus
         proche et plus nette.
       </p>
-      <button
-        type="button"
-        className="ghost-btn"
-        onClick={() => onRetry(message)}
-        disabled={busy}
-      >
+      <button type="button" className="ghost-btn" onClick={() => onRetry()} disabled={busy}>
         Identifier quand même
       </button>
       <p className="small-note">Ça analysera toute la photo&nbsp;: le résultat sera moins fiable.</p>
@@ -259,27 +262,27 @@ function ResultBubble({ result }) {
   );
 }
 
-function Message({ message, busy, onRetry }) {
-  if (message.role === 'user' && message.type === 'photo') {
-    return (
-      <div className="row user-row">
-        <div className="bubble user-bubble">
-          <img src={message.imageUrl} alt="Photo envoyée" />
-        </div>
-      </div>
-    );
-  }
-
+function HistoryRail({ entries, activeId, busy, onSelect }) {
   return (
-    <div className="row bot-row">
-      <BotAvatar />
-      {message.type === 'pending' ? <PendingBubble message={message} /> : null}
-      {message.type === 'nobird' ? (
-        <NoBirdBubble message={message} busy={busy} onRetry={onRetry} />
-      ) : null}
-      {message.type === 'error' ? <ErrorBubble message={message} /> : null}
-      {message.type === 'result' ? <ResultBubble result={message.result} /> : null}
-    </div>
+    <aside className="history-rail" aria-label="Identifications récentes">
+      {entries.map((entry) => {
+        const active = entry.id === activeId;
+        return (
+          <button
+            key={entry.id}
+            type="button"
+            className={`history-thumb${active ? ' is-active' : ''}`}
+            onClick={() => onSelect(entry.id)}
+            disabled={busy}
+            aria-label={`Revoir l’identification : ${entry.label}`}
+            aria-current={active ? 'true' : undefined}
+            title={entry.label}
+          >
+            <img src={entry.userImageUrl} alt="" />
+          </button>
+        );
+      })}
+    </aside>
   );
 }
 
@@ -374,7 +377,11 @@ function QualityChip({ status }) {
 
 export default function App() {
   const [page, setPage] = useState(pageFromHash);
-  const [messages, setMessages] = useState([]);
+  // Échange en cours : photo envoyée + bulle du bot (chargement, pas d'oiseau, erreur).
+  const [exchange, setExchange] = useState(null);
+  // Identifications terminées, de la plus récente à la plus ancienne (10 maximum).
+  const [history, setHistory] = useState([]);
+  const [activeId, setActiveId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [modelStatus, setModelStatus] = useState({
@@ -388,6 +395,7 @@ export default function App() {
   const endRef = useRef(null);
   const idRef = useRef(0);
   const dragDepth = useRef(0);
+  const exchangeRef = useRef(null);
 
   // Prépare les modèles en arrière-plan dès l'ouverture du site.
   useEffect(() => {
@@ -406,7 +414,53 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const makeProgress = useCallback((botId) => {
+  const updateExchange = useCallback((updater) => {
+    setExchange((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater;
+      exchangeRef.current = next;
+      return next;
+    });
+  }, []);
+
+  const showError = useCallback(
+    (text, detail = null) => {
+      const prev = exchangeRef.current;
+      if (prev?.userImageUrl) URL.revokeObjectURL(prev.userImageUrl);
+      updateExchange({
+        id: null,
+        file: null,
+        userImageUrl: null,
+        bot: { type: 'error', text, detail },
+      });
+    },
+    [updateExchange]
+  );
+
+  // Ajoute une identification à l'historique et libère les photos au-delà des 10 dernières.
+  const addHistoryEntry = useCallback((entry) => {
+    setHistory((prev) => {
+      const next = [entry, ...prev];
+      for (const old of next.slice(HISTORY_LIMIT)) {
+        if (old.userImageUrl) URL.revokeObjectURL(old.userImageUrl);
+        if (old.result?.imageUrl) URL.revokeObjectURL(old.result.imageUrl);
+      }
+      return next.slice(0, HISTORY_LIMIT);
+    });
+    setActiveId(entry.id);
+  }, []);
+
+  const showHistoryEntry = useCallback(
+    (id) => {
+      if (busyRef.current) return;
+      const prev = exchangeRef.current;
+      if (prev?.userImageUrl) URL.revokeObjectURL(prev.userImageUrl);
+      updateExchange(null);
+      setActiveId(id);
+    },
+    [updateExchange]
+  );
+
+  const makeProgress = useCallback(() => {
     let lastPhase = '';
     let lastValue = -1;
 
@@ -416,111 +470,101 @@ export default function App() {
         if (lastPhase === 'loading' && value === lastValue) return;
         lastPhase = 'loading';
         lastValue = value;
-        setMessages((prev) =>
-          prev.map((item) =>
-            item.id === botId
-              ? {
-                  ...item,
+        updateExchange((prev) =>
+          prev && prev.bot.type === 'pending'
+            ? {
+                ...prev,
+                bot: {
+                  ...prev.bot,
                   text: `Téléchargement des modèles d’IA… ${value} %`,
                   progress: info.progress || 0,
-                }
-              : item
-          )
+                },
+              }
+            : prev
         );
       } else if (info.phase === 'analyzing') {
         if (lastPhase === 'analyzing') return;
         lastPhase = 'analyzing';
         lastValue = 100;
-        setMessages((prev) =>
-          prev.map((item) =>
-            item.id === botId
-              ? { ...item, text: 'J’analyse la photo…', progress: null }
-              : item
-          )
+        updateExchange((prev) =>
+          prev && prev.bot.type === 'pending'
+            ? { ...prev, bot: { ...prev.bot, text: 'J’analyse la photo…', progress: null } }
+            : prev
         );
       }
     };
-  }, []);
-
-  const pushError = useCallback((text, detail = null) => {
-    const id = (idRef.current += 1);
-    setMessages((prev) => [...prev, { id, role: 'bot', type: 'error', text, detail }]);
-  }, []);
+  }, [updateExchange]);
 
   const handleFile = useCallback(
     async (file) => {
       if (!file || busyRef.current) return;
 
       if (!file.type || !file.type.startsWith('image/')) {
-        pushError('Ce fichier n’est pas une image. Envoie une photo (JPEG, PNG, WebP…).');
+        showError('Ce fichier n’est pas une image. Envoie une photo (JPEG, PNG, WebP…).');
         return;
       }
       if (file.size > MAX_BYTES) {
-        pushError('Cette photo est trop lourde (25 Mo maximum).');
+        showError('Cette photo est trop lourde (25 Mo maximum).');
         return;
       }
 
       busyRef.current = true;
       setBusy(true);
 
-      const userId = (idRef.current += 1);
-      const botId = (idRef.current += 1);
+      // Remplace l'éventuelle vue en cours (photo sans oiseau ou erreur).
+      const previous = exchangeRef.current;
+      if (previous?.userImageUrl) URL.revokeObjectURL(previous.userImageUrl);
+
+      const id = (idRef.current += 1);
       const userImageUrl = URL.createObjectURL(file);
 
-      setMessages((prev) => [
-        ...prev,
-        { id: userId, role: 'user', type: 'photo', imageUrl: userImageUrl },
-        {
-          id: botId,
-          role: 'bot',
-          type: 'pending',
-          text: 'Je regarde ta photo…',
-          progress: null,
-        },
-      ]);
+      updateExchange({
+        id,
+        file,
+        userImageUrl,
+        bot: { type: 'pending', text: 'Je regarde ta photo…', progress: null },
+      });
 
       try {
-        const result = await analysePhoto(file, { onProgress: makeProgress(botId) });
+        const result = await analysePhoto(file, { onProgress: makeProgress() });
 
         if (!result.detected) {
-          setMessages((prev) =>
-            prev.map((item) =>
-              item.id === botId
-                ? { id: botId, role: 'bot', type: 'nobird', file, imageUrl: userImageUrl }
-                : item
-            )
+          updateExchange((prev) =>
+            prev && prev.id === id ? { ...prev, bot: { type: 'nobird' } } : prev
           );
         } else {
-          setMessages((prev) =>
-            prev.map((item) =>
-              item.id === botId ? { id: botId, role: 'bot', type: 'result', result } : item
-            )
-          );
+          // La photo envoyée et le résultat passent dans l'historique.
+          updateExchange((prev) => (prev && prev.id === id ? null : prev));
+          addHistoryEntry({
+            id,
+            userImageUrl,
+            result,
+            label: topBirdLabel(result),
+          });
         }
       } catch (error) {
         const readFailure = error && error.message === 'IMAGE_READ';
         const text = readFailure
           ? 'Je n’arrive pas à lire cette image. Essaie avec un fichier JPEG ou PNG.'
           : 'Oups, je n’ai pas réussi à analyser cette photo. Vérifie ta connexion Internet (les modèles se téléchargent au premier lancement), puis réessaie.';
-        setMessages((prev) =>
-          prev.map((item) =>
-            item.id === botId
-              ? {
-                  id: botId,
-                  role: 'bot',
+        updateExchange((prev) =>
+          prev && prev.id === id
+            ? {
+                ...prev,
+                bot: {
                   type: 'error',
                   text,
                   detail: readFailure ? null : String(error?.message || error),
-                }
-              : item
-          )
+                },
+              }
+            : prev
         );
       } finally {
         busyRef.current = false;
         setBusy(false);
       }
     },
-    [makeProgress, pushError]
+    [addHistoryEntry, makeProgress, showError, updateExchange]
   );
 
   const handleSample = useCallback(
@@ -535,64 +579,57 @@ export default function App() {
         });
         await handleFile(file);
       } catch {
-        pushError('Impossible de charger la photo d’exemple. Réessaie ou envoie ta propre photo.');
+        showError('Impossible de charger la photo d’exemple. Réessaie ou envoie ta propre photo.');
       }
     },
-    [handleFile, pushError]
+    [handleFile, showError]
   );
 
-  const classifyAnyway = useCallback(
-    async (message) => {
-      if (busyRef.current) return;
-      busyRef.current = true;
-      setBusy(true);
+  const classifyAnyway = useCallback(async () => {
+    if (busyRef.current) return;
+    const current = exchangeRef.current;
+    if (!current?.file) return;
 
-      const botId = message.id;
-      setMessages((prev) =>
-        prev.map((item) =>
-          item.id === botId
-            ? {
-                id: botId,
-                role: 'bot',
-                type: 'pending',
-                text: 'Je regarde toute la photo…',
-                progress: null,
-              }
-            : item
-        )
+    busyRef.current = true;
+    setBusy(true);
+    const id = current.id;
+
+    updateExchange((prev) =>
+      prev && prev.id === id
+        ? { ...prev, bot: { type: 'pending', text: 'Je regarde toute la photo…', progress: null } }
+        : prev
+    );
+
+    try {
+      const result = await analysePhoto(current.file, {
+        forceFullImage: true,
+        onProgress: makeProgress(),
+      });
+      updateExchange((prev) => (prev && prev.id === id ? null : prev));
+      addHistoryEntry({
+        id,
+        userImageUrl: current.userImageUrl,
+        result,
+        label: topBirdLabel(result),
+      });
+    } catch (error) {
+      updateExchange((prev) =>
+        prev && prev.id === id
+          ? {
+              ...prev,
+              bot: {
+                type: 'error',
+                text: 'Oups, je n’ai pas réussi à analyser cette photo. Réessaie dans un instant.',
+                detail: String(error?.message || error),
+              },
+            }
+          : prev
       );
-
-      try {
-        const result = await analysePhoto(message.file, {
-          forceFullImage: true,
-          onProgress: makeProgress(botId),
-        });
-        setMessages((prev) =>
-          prev.map((item) =>
-            item.id === botId ? { id: botId, role: 'bot', type: 'result', result } : item
-          )
-        );
-      } catch (error) {
-        setMessages((prev) =>
-          prev.map((item) =>
-            item.id === botId
-              ? {
-                  id: botId,
-                  role: 'bot',
-                  type: 'error',
-                  text: 'Oups, je n’ai pas réussi à analyser cette photo. Réessaie dans un instant.',
-                  detail: String(error?.message || error),
-                }
-              : item
-          )
-        );
-      } finally {
-        busyRef.current = false;
-        setBusy(false);
-      }
-    },
-    [makeProgress]
-  );
+    } finally {
+      busyRef.current = false;
+      setBusy(false);
+    }
+  }, [addHistoryEntry, makeProgress, updateExchange]);
 
   // Coller une image avec Ctrl + V (seulement sur la page de discussion).
   useEffect(() => {
@@ -646,14 +683,16 @@ export default function App() {
     if (image) {
       handleFile(image);
     } else if (files.length > 0) {
-      pushError('Ce fichier n’est pas une image. Envoie une photo (JPEG, PNG, WebP…).');
+      showError('Ce fichier n’est pas une image. Envoie une photo (JPEG, PNG, WebP…).');
     }
   };
 
-  const lastMessage = messages[messages.length - 1];
+  const activeEntry = history.find((entry) => entry.id === activeId) || history[0] || null;
+  const exchangeKey = exchange ? `${exchange.id}:${exchange.bot.type}` : null;
+
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages.length, lastMessage?.id, lastMessage?.type]);
+  }, [exchangeKey, activeEntry?.id]);
 
   return (
     <div
@@ -683,46 +722,82 @@ export default function App() {
         </header>
 
         {page === 'chat' ? (
-          <main className="panel">
-          <div className="chat">
-            <WelcomeCard onPick={handleSample} busy={busy} />
-            {messages.map((message) => (
-              <Message
-                key={message.id}
-                message={message}
-                busy={busy}
-                onRetry={classifyAnyway}
-              />
-            ))}
-            <div ref={endRef} />
-          </div>
+          <div className="stage">
+            <main className="panel">
+              <div className="chat">
+                <WelcomeCard onPick={handleSample} busy={busy} />
+                {exchange ? (
+                  <>
+                    {exchange.userImageUrl ? (
+                      <div className="row user-row">
+                        <div className="bubble user-bubble">
+                          <img src={exchange.userImageUrl} alt="Photo envoyée" />
+                        </div>
+                      </div>
+                    ) : null}
+                    <div className="row bot-row">
+                      <BotAvatar />
+                      {exchange.bot.type === 'pending' ? (
+                        <PendingBubble message={exchange.bot} />
+                      ) : null}
+                      {exchange.bot.type === 'nobird' ? (
+                        <NoBirdBubble busy={busy} onRetry={classifyAnyway} />
+                      ) : null}
+                      {exchange.bot.type === 'error' ? <ErrorBubble message={exchange.bot} /> : null}
+                    </div>
+                  </>
+                ) : activeEntry ? (
+                  <>
+                    <div className="row user-row">
+                      <div className="bubble user-bubble">
+                        <img src={activeEntry.userImageUrl} alt="Photo envoyée" />
+                      </div>
+                    </div>
+                    <div className="row bot-row">
+                      <BotAvatar />
+                      <ResultBubble result={activeEntry.result} />
+                    </div>
+                  </>
+                ) : null}
+                <div ref={endRef} />
+              </div>
 
-          <div className="composer">
-            <input
-              ref={fileInputRef}
-              className="file-input"
-              type="file"
-              accept="image/*"
-              tabIndex={-1}
-              aria-hidden="true"
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                event.target.value = '';
-                if (file) handleFile(file);
-              }}
-            />
-            <button
-              type="button"
-              className="send-btn"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={busy}
-            >
-              <ImageIcon />
-              {busy ? 'Analyse en cours…' : 'Envoyer une photo'}
-            </button>
-            <p className="hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
+              <div className="composer">
+                <input
+                  ref={fileInputRef}
+                  className="file-input"
+                  type="file"
+                  accept="image/*"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = '';
+                    if (file) handleFile(file);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="send-btn"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={busy}
+                >
+                  <ImageIcon />
+                  {busy ? 'Analyse en cours…' : 'Envoyer une photo'}
+                </button>
+                <p className="hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
+              </div>
+            </main>
+
+            {history.length > 1 ? (
+              <HistoryRail
+                entries={history}
+                activeId={activeEntry?.id}
+                busy={busy}
+                onSelect={showHistoryEntry}
+              />
+            ) : null}
           </div>
-          </main>
         ) : (
           <main className="panel page-panel">
             {page === 'reconnaissance' ? <HowItWorks /> : <Credits />}
