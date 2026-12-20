@@ -105,14 +105,15 @@ export default function Credits() {
         </li>
         <li>
           <strong>
-            <a href="https://formsubmit.co" target="_blank" rel="noreferrer">
-              FormSubmit
+            <a href="https://forminit.com" target="_blank" rel="noreferrer">
+              Forminit
             </a>
           </strong>
           &nbsp;: utilisé seulement si tu envoies un message avec le{' '}
           <a href="#/signaler">formulaire de signalement</a>. Ton message, la photo que tu ajoutes
-          éventuellement, ton navigateur et le détail technique sont alors transmis par e-mail à
-          l’auteur du site.
+          éventuellement, ton navigateur et le détail technique sont alors transmis à Forminit, qui
+          les envoie par e-mail à l’auteur du site. Les messages sont hébergés dans l’Union
+          européenne.
         </li>
         <li>
           <strong>Wikimedia Commons</strong>&nbsp;: source des trois photos d’exemple. Crédits&nbsp;:

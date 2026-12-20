@@ -1,14 +1,11 @@
 import { useState } from 'react';
 
-// FormSubmit transmet le formulaire par e-mail, sans compte à créer pour l'utilisateur.
-// Le premier envoi déclenche un e-mail d'activation à cette adresse.
-const FORM_ENDPOINT = 'https://formsubmit.co/boly38+piouForm@gmail.com';
-// FormSubmit accepte 10 Mo au total par envoi : on garde une marge pour le texte.
-const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
-
-function returnUrl() {
-  return `${window.location.origin}${window.location.pathname}#/signaler?envoye=1`;
-}
+// Forminit (https://forminit.com) reçoit le formulaire et prévient l'auteur par e-mail.
+// Le formulaire est en mode public : aucun compte n'est demandé à l'utilisateur.
+const FORM_ID = 'bh1z7p5v6mi';
+const FORM_ENDPOINT = `https://forminit.com/f/${FORM_ID}`;
+// Forminit accepte 25 Mo au total par envoi : on garde une marge pour le texte.
+const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
 
 function ReportSent() {
   return (
@@ -16,8 +13,8 @@ function ReportSent() {
       <div className="report-done" role="status">
         <h3>Merci pour ton message</h3>
         <p>
-          Ton message est parti par e-mail. Il sera lu dès que possible. Si une réponse est
-          nécessaire, elle arrivera par e-mail.
+          Ton message est parti. Il sera lu dès que possible. Si une réponse est nécessaire, elle
+          arrivera par e-mail.
         </p>
       </div>
       <div className="info-actions">
@@ -29,10 +26,12 @@ function ReportSent() {
 }
 
 export default function ReportForm({ params }) {
-  const sent = params?.get('envoye') === '1';
+  const [sent, setSent] = useState(params?.get('envoye') === '1');
   const detail = params?.get('detail') || '';
   const [kind, setKind] = useState(params?.get('type') === 'evolution' ? 'evolution' : 'probleme');
   const [photoError, setPhotoError] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
 
   if (sent) {
     return (
@@ -49,10 +48,55 @@ export default function ReportForm({ params }) {
   const onPhotoChange = (event) => {
     const file = event.target.files?.[0];
     if (file && file.size > MAX_PHOTO_BYTES) {
-      setPhotoError('Cette photo est trop lourde (8 Mo maximum). Choisis une image plus légère.');
+      setPhotoError('Cette photo est trop lourde (20 Mo maximum). Choisis une image plus légère.');
       event.target.value = '';
     } else {
       setPhotoError('');
+    }
+  };
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    if (sending) return;
+
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    // Piège à robots : un humain ne remplit jamais ce champ.
+    const honey = form.elements.namedItem('_honey');
+    if (honey && honey.value) {
+      setSent(true);
+      return;
+    }
+
+    const data = new FormData(form);
+    // Forminit range les champs par type : fi-{type}-{nom}.
+    data.set('fi-select-type', kind === 'evolution' ? 'Évolution' : 'Problème');
+
+    setSending(true);
+    setSendError('');
+    try {
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      let payload = null;
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+      if (!response.ok || !payload?.success) {
+        throw new Error(payload?.error?.message || `HTTP ${response.status}`);
+      }
+      setSent(true);
+    } catch {
+      setSendError(
+        'Ton message n’a pas pu être envoyé. Vérifie ta connexion Internet, puis réessaie dans un instant.'
+      );
+    } finally {
+      setSending(false);
     }
   };
 
@@ -64,8 +108,8 @@ export default function ReportForm({ params }) {
 
       <h2>Signaler un problème ou proposer une évolution</h2>
       <p className="lead">
-        Tu n’as pas besoin de compte GitHub. Écris ton message ci-dessous&nbsp;: il part par e-mail
-        vers l’auteur de Piou.
+        Tu n’as pas besoin de compte. Écris ton message ci-dessous&nbsp;: il est envoyé par e-mail à
+        l’auteur de Piou.
       </p>
 
       <form
@@ -73,12 +117,8 @@ export default function ReportForm({ params }) {
         action={FORM_ENDPOINT}
         method="POST"
         encType="multipart/form-data"
+        onSubmit={onSubmit}
       >
-        <input type="hidden" name="_subject" value="Piou : message depuis le site" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value={returnUrl()} />
-        {/* Piège à robots : un humain ne remplit jamais ce champ. */}
         <input
           type="text"
           name="_honey"
@@ -89,21 +129,23 @@ export default function ReportForm({ params }) {
         />
         <input
           type="hidden"
-          name="navigateur"
+          name="fi-text-navigateur"
           value={typeof navigator !== 'undefined' ? navigator.userAgent : ''}
         />
-        {detail ? <input type="hidden" name="detail_technique" value={detail} /> : null}
+        {detail ? <input type="hidden" name="fi-text-detail" value={detail} /> : null}
 
         <div className="report-field">
           <label htmlFor="report-kind">Type de message</label>
           <select
             id="report-kind"
-            name="type"
-            value={kind}
-            onChange={(event) => setKind(event.target.value)}
+            name="fi-select-type"
+            value={kind === 'evolution' ? 'Évolution' : 'Problème'}
+            onChange={(event) =>
+              setKind(event.target.value === 'Évolution' ? 'evolution' : 'probleme')
+            }
           >
-            <option value="probleme">Un problème</option>
-            <option value="evolution">Une idée d’évolution</option>
+            <option value="Problème">Un problème</option>
+            <option value="Évolution">Une idée d’évolution</option>
           </select>
         </div>
 
@@ -118,7 +160,7 @@ export default function ReportForm({ params }) {
           </p>
           <textarea
             id="report-message"
-            name="message"
+            name="fi-text-message"
             rows={6}
             required
             placeholder={
@@ -132,11 +174,11 @@ export default function ReportForm({ params }) {
         <div className="report-field">
           <label htmlFor="report-photo">Photo (facultatif)</label>
           <p className="report-help">
-            Une capture d’écran ou la photo concernée aide à comprendre (8 Mo maximum).
+            Une capture d’écran ou la photo concernée aide à comprendre (20 Mo maximum).
           </p>
           <input
             id="report-photo"
-            name="photo"
+            name="fi-file-photo"
             type="file"
             accept="image/*"
             onChange={onPhotoChange}
@@ -157,11 +199,18 @@ export default function ReportForm({ params }) {
 
         <p className="report-help">
           Ton navigateur est indiqué automatiquement. N’écris pas d’information personnelle&nbsp;:
-          ce message est envoyé par e-mail via FormSubmit, un service externe.
+          ton message et la photo éventuelle passent par Forminit, un service externe qui les envoie
+          par e-mail à l’auteur du site.
         </p>
 
-        <button type="submit" className="send-btn report-submit">
-          Envoyer le message
+        {sendError ? (
+          <p className="report-error" role="alert">
+            {sendError}
+          </p>
+        ) : null}
+
+        <button type="submit" className="send-btn report-submit" disabled={sending}>
+          {sending ? 'Envoi en cours…' : 'Envoyer le message'}
         </button>
       </form>
 
