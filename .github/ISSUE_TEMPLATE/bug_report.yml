@@ -1,0 +1,33 @@
+name: Signaler un problème
+description: Signaler un bug ou un mauvais résultat dans Piou.
+title: "[Problème] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci d'aider à améliorer Piou ! Remplis ces trois champs simples.
+        **N'ajoute pas de photo ni d'information personnelle** dans ce ticket : il est public.
+  - type: input
+    id: navigateur
+    attributes:
+      label: Navigateur
+      description: Sur quel navigateur et quel appareil as-tu rencontré le problème ?
+      placeholder: ex. Chrome sur Windows, Safari sur iPhone, Firefox sur Android
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Décris la photo envoyée (l'oiseau, la taille, le format). Ne joins pas de photo privée.
+      placeholder: ex. photo d'un rouge-gorge, JPEG de 2 Mo, oiseau petit dans le cadre
+    validations:
+      required: true
+  - type: textarea
+    id: probleme
+    attributes:
+      label: Problème
+      description: Que s'est-il passé ? Qu'attendais-tu ? Copie le message d'erreur ou le détail technique s'il y en a un.
+      placeholder: ex. Piou a reconnu une mésange bleue au lieu d'une mésange charbonnière.
+    validations:
+      required: true

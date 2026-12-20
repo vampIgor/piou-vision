@@ -9,12 +9,12 @@ const MAX_BYTES = 25 * 1024 * 1024;
 // Nombre d'identifications gardées dans l'historique (vignettes de droite).
 const HISTORY_LIMIT = 10;
 // Nouveau ticket dans le dépôt GitHub du projet.
-const ISSUE_URL = 'https://github.com/vampIgor/piou-vision/issues/new';
+const ISSUE_URL = 'https://github.com/vampIgor/piou-vision/issues/new?template=bug_report.yml';
 
 function issueUrl(detail) {
   if (!detail) return ISSUE_URL;
   const body = `Décris ce qui s’est passé (photo, navigateur, etc.) :\n\n\n\n---\nDétail technique : ${detail}`;
-  return `${ISSUE_URL}?body=${encodeURIComponent(body)}`;
+  return `${ISSUE_URL}&body=${encodeURIComponent(body)}`;
 }
 
 // Pages simples par ancre dans l'adresse (#/reconnaissance, #/credits) :
