@@ -983,9 +983,20 @@ button:focus-visible {
   color: var(--muted);
 }
 
-/* Hide mobile instructions by default */
+/* Masquer les instructions mobiles par défaut */
 .mobile-hint {
   display: none;
+}
+
+/* Afficher les instructions adaptées aux appareils tactiles */
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .desktop-hint {
+    display: none;
+  }
+
+  .mobile-hint {
+    display: block;
+  }
 }
 
 .footnote {
@@ -1653,14 +1664,6 @@ button:focus-visible {
     font-size: 11.5px;
   }
 
-  /* Show mobile-specific upload instructions */
-  .desktop-hint {
-  display: none;
-  }
-
-  .mobile-hint {
-  display: block;
-  }
 
   .stage {
     flex-direction: column;

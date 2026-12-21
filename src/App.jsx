@@ -809,10 +809,10 @@ export default function App() {
                   {busy ? 'Analyse en cours…' : 'Envoyer une photo'}
                 </button>
 
-                  {/* Device-specific upload instructions */}
+                 {/* Instructions d’envoi selon le type d’appareil */}
                 <p className="hint desktop-hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
 
-                <p className="hint mobile-hint"> Choisis une photo dans ta galerie ou prends-en une</p>
+                <p className="hint mobile-hint">Choisis une photo dans ta galerie ou prends-en une</p>
 
               </div>
             </main>
