@@ -1,3 +1,4 @@
+import { useI18n, translateEngineError } from './i18n/index.jsx';
 import { useState } from 'react';
 
 // Forminit (https://forminit.com) reçoit le formulaire et prévient l'auteur par e-mail.
@@ -8,24 +9,25 @@ const FORM_ENDPOINT = `https://forminit.com/f/${FORM_ID}`;
 const MAX_PHOTO_BYTES = 20 * 1024 * 1024;
 
 function ReportSent() {
+  const { t } = useI18n();
   return (
     <>
       <div className="report-done" role="status">
-        <h3>Merci pour ton message</h3>
+        <h3>{t.reportThanks}</h3>
         <p>
-          Ton message est parti. Il sera lu dès que possible. Si une réponse est nécessaire, elle
-          arrivera par e-mail.
+          {t.reportSent}
         </p>
       </div>
       <div className="info-actions">
-        <a href="#/signaler">Envoyer un autre message</a>
-        <a href="#/">Retour à Piou</a>
+        <a href="#/signaler">{t.anotherReport}</a>
+        <a href="#/">{t.reportHome}</a>
       </div>
     </>
   );
 }
 
 export default function ReportForm({ params }) {
+  const { t } = useI18n();
   const [sent, setSent] = useState(params?.get('envoye') === '1');
   const detail = params?.get('detail') || '';
   const [kind, setKind] = useState(params?.get('type') === 'evolution' ? 'evolution' : 'probleme');
@@ -37,9 +39,9 @@ export default function ReportForm({ params }) {
     return (
       <article className="info-page">
         <a className="back-link" href="#/">
-          ← Retour à Piou
+          {t.reportBack}
         </a>
-        <h2>Signaler un problème ou proposer une évolution</h2>
+        <h2>{t.reportTitle}</h2>
         <ReportSent />
       </article>
     );
@@ -48,7 +50,7 @@ export default function ReportForm({ params }) {
   const onPhotoChange = (event) => {
     const file = event.target.files?.[0];
     if (file && file.size > MAX_PHOTO_BYTES) {
-      setPhotoError('Cette photo est trop lourde (20 Mo maximum). Choisis une image plus légère.');
+      setPhotoError('photoError');
       event.target.value = '';
     } else {
       setPhotoError('');
@@ -93,7 +95,7 @@ export default function ReportForm({ params }) {
       setSent(true);
     } catch {
       setSendError(
-        'Ton message n’a pas pu être envoyé. Vérifie ta connexion Internet, puis réessaie dans un instant.'
+        'sendError'
       );
     } finally {
       setSending(false);
@@ -103,13 +105,12 @@ export default function ReportForm({ params }) {
   return (
     <article className="info-page">
       <a className="back-link" href="#/">
-        ← Retour à Piou
+        {t.reportBack}
       </a>
 
-      <h2>Signaler un problème ou proposer une évolution</h2>
+      <h2>{t.reportTitle}</h2>
       <p className="lead">
-        Tu n’as pas besoin de compte. Écris ton message ci-dessous&nbsp;: il est envoyé par e-mail à
-        l’auteur de Piou.
+        {t.reportLead}
       </p>
 
       <form
@@ -135,7 +136,7 @@ export default function ReportForm({ params }) {
         {detail ? <input type="hidden" name="fi-text-detail" value={detail} /> : null}
 
         <div className="report-field">
-          <label htmlFor="report-kind">Type de message</label>
+          <label htmlFor="report-kind">{t.reportKind}</label>
           <select
             id="report-kind"
             name="fi-select-type"
@@ -144,19 +145,19 @@ export default function ReportForm({ params }) {
               setKind(event.target.value === 'Évolution' ? 'evolution' : 'probleme')
             }
           >
-            <option value="Problème">Un problème</option>
-            <option value="Évolution">Une idée d’évolution</option>
+            <option value="Problème">{t.reportProblemOption}</option>
+            <option value="Évolution">{t.reportIdeaOption}</option>
           </select>
         </div>
 
         <div className="report-field">
           <label htmlFor="report-message">
-            {kind === 'evolution' ? 'Ton idée' : 'Le problème'}
+            {kind === 'evolution' ? t.yourIdea : t.yourProblem}
           </label>
           <p className="report-help">
             {kind === 'evolution'
-              ? 'Que voudrais-tu ajouter ou changer sur Piou ? Et pourquoi ce serait utile ?'
-              : 'Qu’est-ce qui s’est passé ? Ce que tu attendais, ce que tu as vu à la place.'}
+              ? t.ideaHelp
+              : t.problemHelp}
           </p>
           <textarea
             id="report-message"
@@ -165,16 +166,16 @@ export default function ReportForm({ params }) {
             required
             placeholder={
               kind === 'evolution'
-                ? 'ex. je voudrais pouvoir trier les oiseaux par famille.'
-                : 'ex. après avoir envoyé ma photo, le site a affiché une erreur.'
+                ? t.ideaPlaceholder
+                : t.problemPlaceholder
             }
           />
         </div>
 
         <div className="report-field">
-          <label htmlFor="report-photo">Photo (facultatif)</label>
+          <label htmlFor="report-photo">{t.reportPhoto}</label>
           <p className="report-help">
-            Une capture d’écran ou la photo concernée aide à comprendre (20 Mo maximum).
+            {t.reportPhotoHelp}
           </p>
           <input
             id="report-photo"
@@ -185,38 +186,36 @@ export default function ReportForm({ params }) {
           />
           {photoError ? (
             <p className="report-error" role="alert">
-              {photoError}
+              {t[photoError]}
             </p>
           ) : null}
         </div>
 
         {detail ? (
           <div className="report-field">
-            <span className="report-label">Détail technique joint au message</span>
-            <p className="report-detail">{detail}</p>
+            <span className="report-label">{t.reportTechnical}</span>
+            <p className="report-detail">{translateEngineError(detail, t)}</p>
           </div>
         ) : null}
 
         <p className="report-help">
-          Ton navigateur est indiqué automatiquement. N’écris pas d’information personnelle&nbsp;:
-          ton message et la photo éventuelle passent par Forminit, un service externe qui les envoie
-          par e-mail à l’auteur du site.
+          {t.reportPrivacy}
         </p>
 
         {sendError ? (
           <p className="report-error" role="alert">
-            {sendError}
+            {t[sendError]}
           </p>
         ) : null}
 
         <button type="submit" className="send-btn report-submit" disabled={sending}>
-          {sending ? 'Envoi en cours…' : 'Envoyer le message'}
+          {sending ? t.sending : t.send}
         </button>
       </form>
 
       <div className="info-actions">
-        <a href="#/credits">Crédits et services</a>
-        <a href="#/">Retour à Piou</a>
+        <a href="#/credits">{t.reportCredits}</a>
+        <a href="#/">{t.reportHome}</a>
       </div>
     </article>
   );

@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { analysePhoto, preloadModels, subscribeModelStatus } from './birdEngine.js';
-import { SAMPLES, SAMPLE_CREDITS } from './data/samples.js';
+import { SAMPLES } from './data/samples.js';
 import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
 import HowItWorks from './HowItWorks.jsx';
 import Credits from './Credits.jsx';
 import ReportForm from './ReportForm.jsx';
+import { useI18n, translateEngineError } from './i18n/index.jsx';
+import { getSpeciesName, getFamilyName } from './species.js';
 
 const MAX_BYTES = 25 * 1024 * 1024;
 // Nombre d'identifications gardées dans l'historique (vignettes de droite).
@@ -29,19 +31,18 @@ function reportUrl(detail) {
   return detail ? `#/signaler?detail=${encodeURIComponent(detail)}` : '#/signaler';
 }
 
-function topBirdLabel(result) {
-  const top = result?.birds?.[0]?.predictions?.[0];
-  return top ? top.fr || top.en || top.sci || 'Oiseau' : 'Oiseau';
+function topBirdLabel(result, language) {
+  return getSpeciesName(result?.birds?.[0]?.predictions?.[0], language);
 }
 
 const BIRD_COLORS = ['#dd7a3d', '#2f8a7c', '#a4508b'];
 
 const toPercent = (score) => Math.round(score * 100);
 
-function confidence(score) {
-  if (score >= 0.7) return { label: 'Très probable', tone: 'high' };
-  if (score >= 0.45) return { label: 'Probable', tone: 'mid' };
-  return { label: 'Incertain', tone: 'low' };
+function confidence(score, t) {
+  if (score >= 0.7) return { label: t.veryLikely, tone: 'high' };
+  if (score >= 0.45) return { label: t.likely, tone: 'mid' };
+  return { label: t.uncertain, tone: 'low' };
 }
 
 function BotAvatar() {
@@ -53,22 +54,22 @@ function BotAvatar() {
 }
 
 function WelcomeCard({ onPick, busy }) {
+  const { t } = useI18n();
   return (
     <div className="row bot-row">
       <BotAvatar />
       <div className="bubble bot welcome-bubble">
-        <h2>Coucou&nbsp;! C’est quoi, cet oiseau&nbsp;?</h2>
+        <h2>{t.welcomeTitle}</h2>
         <p>
-          Envoie-moi une photo. Je repère l’oiseau, puis je croise deux modèles d’IA pour te
-          donner son nom parmi près de 1 000 espèces, dont les oiseaux de France.
+          {t.welcomeText}
         </p>
         <p className="tip">
-          Pour un bon résultat&nbsp;: une photo nette, avec l’oiseau assez grand sur l’image.
+          {t.welcomeTip}
         </p>
 
         <div className="samples-head">
-          <span>Pas de photo sous la main&nbsp;?</span>{' '}
-          <span className="samples-sub">Essaie avec un exemple&nbsp;:</span>
+          <span>{t.noPhoto}</span>{' '}
+          <span className="samples-sub">{t.tryExample}</span>
         </div>
         <div className="samples">
           {SAMPLES.map((sample) => (
@@ -78,23 +79,24 @@ function WelcomeCard({ onPick, busy }) {
               className="sample"
               onClick={() => onPick(sample)}
               disabled={busy}
-              aria-label={`Essayer avec la photo : ${sample.name}`}
+              aria-label={`${t.tryPhoto} ${t.samples[sample.slug]?.name ?? sample.name}`}
             >
               <img src={sample.src} alt="" loading="lazy" />
               <span className="sample-cap">
-                <span className="sample-name">{sample.name}</span>
-                <span className="sample-cta">{sample.hint} · essayer</span>
+                <span className="sample-name">{t.samples[sample.slug]?.name ?? sample.name}</span>
+                <span className="sample-cta">{t.samples[sample.slug]?.hint ?? sample.hint} · {t.try}</span>
               </span>
             </button>
           ))}
         </div>
-        <p className="credits">{SAMPLE_CREDITS}</p>
+        <p className="credits">{t.sampleCredits}</p>
       </div>
     </div>
   );
 }
 
 function PendingBubble({ message }) {
+  const { t } = useI18n();
   return (
     <div className="bubble bot pending-bubble" role="status">
       <div className="typing" aria-hidden="true">
@@ -102,7 +104,7 @@ function PendingBubble({ message }) {
         <i />
         <i />
       </div>
-      <span className="pending-text">{message.text || 'Je regarde ta photo…'}</span>
+      <span className="pending-text">{message.text === 'loadingModels' ? `${t.loadingModels} ${message.percent} %` : t[message.text || 'pendingPhoto']}</span>
       {typeof message.progress === 'number' ? (
         <div
           className="progress"
@@ -119,45 +121,47 @@ function PendingBubble({ message }) {
 }
 
 function NoBirdBubble({ busy, onRetry }) {
+  const { t } = useI18n();
   return (
     <div className="bubble bot nobird-bubble">
       <div className="nobird-title">
         <SearchIcon />
-        <span>Je ne vois pas d’oiseau sur cette photo.</span>
+        <span>{t.noBirdTitle}</span>
       </div>
       <p>
-        L’oiseau est peut-être trop petit, trop loin ou dans l’ombre. Essaie avec une photo plus
-        proche et plus nette.
+        {t.noBirdText}
       </p>
       <button type="button" className="ghost-btn" onClick={() => onRetry()} disabled={busy}>
-        Identifier quand même
+        {t.identifyAnyway}
       </button>
-      <p className="small-note">Ça analysera toute la photo&nbsp;: le résultat sera moins fiable.</p>
+      <p className="small-note">{t.noBirdNote}</p>
     </div>
   );
 }
 
 function ErrorBubble({ message }) {
+  const { t } = useI18n();
   return (
     <div className="bubble bot error-bubble" role="alert">
-      <p>{message.text}</p>
-      {message.detail ? <p className="error-detail">Détail technique&nbsp;: {message.detail}</p> : null}
+      <p>{t[message.text] ?? message.text}</p>
+      {message.detail ? <p className="error-detail">{t.technicalDetail} {translateEngineError(message.detail, t)}</p> : null}
       <p className="error-report">
-        Un souci&nbsp;?{' '}
-        <a href={reportUrl(message.detail)}>Signaler le problème</a>
+        {t.problemQuestion}{' '}
+        <a href={reportUrl(message.detail)}>{t.reportError}</a>
       </p>
     </div>
   );
 }
 
 function BirdMatch({ bird, showNumber }) {
+  const { t, language } = useI18n();
   const top = bird.predictions?.[0];
   if (!top) return null;
 
-  const name = top.fr || top.en || top.sci;
-  const subtitle = top.fr ? top.en || top.sci : 'Nom anglais';
-  const family = top.family || null;
-  const level = confidence(top.score);
+  const name = getSpeciesName(top, language);
+  const subtitle = language === 'en' ? (top.sci !== name ? top.sci : null) : (top.fr ? top.en || top.sci : t.englishName);
+  const family = getFamilyName(top.family, language);
+  const level = confidence(top.score, t);
   const alternatives = bird.predictions.slice(1, 3);
 
   return (
@@ -173,8 +177,8 @@ function BirdMatch({ bird, showNumber }) {
         ) : null}
         <div className="bird-title">
           <div className="bird-name">{name}</div>
-          <div className="bird-sub">{subtitle}</div>
-          {family ? <div className="bird-family">Famille&nbsp;: {family}</div> : null}
+          {subtitle ? <div className="bird-sub">{subtitle}</div> : null}
+          {family ? <div className="bird-family">{t.family} {family}</div> : null}
         </div>
         <span className={`conf-chip ${level.tone}`}>
           {level.label} · {toPercent(top.score)}&nbsp;%
@@ -186,18 +190,18 @@ function BirdMatch({ bird, showNumber }) {
       </div>
 
       {bird.agree ? (
-        <div className="bird-consensus">✓ Les deux modèles sont d’accord</div>
+        <div className="bird-consensus">{t.consensus}</div>
       ) : null}
 
       {alternatives.length > 0 ? (
         <div className="bird-alts">
-          <span className="alts-label">Autres possibilités</span>
+          <span className="alts-label">{t.alternatives}</span>
           {alternatives.map((prediction) => (
             <div className="alt-row" key={prediction.label}>
               <span>
-                {prediction.fr || prediction.en}
+                {getSpeciesName(prediction, language)}
                 {prediction.family ? (
-                  <span className="alt-family"> · {prediction.family}</span>
+                  <span className="alt-family"> · {getFamilyName(prediction.family, language)}</span>
                 ) : null}
               </span>
               <span className="alt-score">{toPercent(prediction.score)}&nbsp;%</span>
@@ -210,6 +214,7 @@ function BirdMatch({ bird, showNumber }) {
 }
 
 function ResultBubble({ result }) {
+  const { t } = useI18n();
   const count = result.birds.length;
   const boxes = result.birds.filter((bird) => bird.box);
   const uncertain = result.birds.every(
@@ -217,24 +222,23 @@ function ResultBubble({ result }) {
   );
   const intro = result.forced
     ? result.forcedReason === 'no-detector'
-      ? 'Le repérage automatique n’est pas disponible, alors j’ai analysé toute la photo :'
-      : 'Je n’ai pas repéré de zone précise, alors j’ai analysé toute la photo :'
+      ? t.noDetector
+      : t.forcedResult
     : count === 1
-      ? 'J’ai trouvé 1 oiseau sur ta photo.'
-      : `J’ai trouvé ${count} oiseaux sur ta photo.`;
+      ? t.oneBird
+      : t.multipleBirds.replace('{count}', count);
 
   return (
     <div className="bubble bot result-bubble">
       <p className="result-intro">{intro}</p>
       {uncertain ? (
         <p className="uncertain-note">
-          Je ne suis pas convaincu&nbsp;: l’oiseau est peut-être trop petit, flou, ou tout
-          simplement absent de la photo.
+          {t.uncertainNote}
         </p>
       ) : null}
 
       <div className="result-media">
-        <img src={result.imageUrl} alt="Photo analysée avec les oiseaux repérés" />
+        <img src={result.imageUrl} alt={t.resultAlt} />
         {boxes.length > 0 ? (
           <svg
             className="result-boxes"
@@ -277,18 +281,19 @@ function ResultBubble({ result }) {
       </div>
 
       <p className="disclaimer">
-        Résultat indicatif&nbsp;: l’IA peut se tromper, surtout si la photo est floue ou si
-        l’oiseau est rare.
+        {t.disclaimer}
       </p>
     </div>
   );
 }
 
 function HistoryRail({ entries, activeId, busy, onSelect }) {
+  const { t, language } = useI18n();
   return (
-    <aside className="history-rail" aria-label="Identifications récentes">
+    <aside className="history-rail" aria-label={t.history}>
       {entries.map((entry) => {
         const active = entry.id === activeId;
+        const label = topBirdLabel(entry.result, language);
         return (
           <button
             key={entry.id}
@@ -296,9 +301,9 @@ function HistoryRail({ entries, activeId, busy, onSelect }) {
             className={`history-thumb${active ? ' is-active' : ''}`}
             onClick={() => onSelect(entry.id)}
             disabled={busy}
-            aria-label={`Revoir l’identification : ${entry.label}`}
+            aria-label={`${t.historyReview} ${label}`}
             aria-current={active ? 'true' : undefined}
-            title={entry.label}
+            title={label}
           >
             <img src={entry.userImageUrl} alt="" />
           </button>
@@ -309,28 +314,29 @@ function HistoryRail({ entries, activeId, busy, onSelect }) {
 }
 
 const QUALITY_BRICKS = [
-  { key: 'detector', label: 'Repère l’oiseau sur la photo' },
-  { key: 'classifier', label: 'Donne un premier avis (525 espèces)' },
-  { key: 'bioclip', label: 'Compare la photo à près de 1 000 espèces' },
+  { key: 'detector', label: 'detector' },
+  { key: 'classifier', label: 'classifier' },
+  { key: 'bioclip', label: 'bioclip' },
 ];
 
-function qualityInfo(status) {
+function qualityInfo(status, t) {
   const ready = QUALITY_BRICKS.filter((brick) => status[brick.key] === 'ready').length;
   const pending = QUALITY_BRICKS.some(
     (brick) => status[brick.key] !== 'ready' && status[brick.key] !== 'failed'
   );
 
-  if (pending) return { tone: 'loading', label: `Préparation… ${ready}/3` };
-  if (ready === 3) return { tone: 'high', label: 'Qualité complète' };
-  if (ready === 2) return { tone: 'mid', label: 'Bonne qualité' };
-  if (ready === 1) return { tone: 'low', label: 'Qualité limitée' };
-  return { tone: 'low', label: 'Qualité indisponible' };
+  if (pending) return { tone: 'loading', label: `${t.qualityPreparing} ${ready}/3` };
+  if (ready === 3) return { tone: 'high', label: t.qualityFull };
+  if (ready === 2) return { tone: 'mid', label: t.qualityGood };
+  if (ready === 1) return { tone: 'low', label: t.qualityLimited };
+  return { tone: 'low', label: t.qualityUnavailable };
 }
 
 function QualityChip({ status }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
-  const info = qualityInfo(status);
+  const info = qualityInfo(status, t);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -355,41 +361,39 @@ function QualityChip({ status }) {
         className={`quality-chip ${info.tone}`}
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        title="Voir ce que cela veut dire"
+        title={t.qualityDetails}
       >
         <span className="quality-dot" aria-hidden="true" />
         {info.label}
       </button>
       {open ? (
-        <div className="quality-panel" role="dialog" aria-label="Qualité du site">
-          <h3>Les 3 briques de Piou</h3>
+        <div className="quality-panel" role="dialog" aria-label={t.qualityDialog}>
+          <h3>{t.qualityTitle}</h3>
           <p>
-            Piou s’appuie sur 3 briques d’intelligence artificielle. Plus il y en a de prêtes,
-            plus l’identification est fiable.
+            {t.qualityDescription}
           </p>
           <ul>
             {QUALITY_BRICKS.map((brick) => {
               const state = status[brick.key];
               const stateLabel =
                 state === 'ready'
-                  ? 'prête'
+                  ? t.modelReady
                   : state === 'failed'
-                    ? 'indisponible'
-                    : 'en préparation';
+                    ? t.modelFailed
+                    : t.modelLoading;
               return (
                 <li key={brick.key} className={state}>
                   <span className="brick-icon" aria-hidden="true">
                     {state === 'ready' ? '✓' : state === 'failed' ? '✗' : '…'}
                   </span>
-                  <span className="brick-label">{brick.label}</span>
+                  <span className="brick-label">{t[brick.label]}</span>
                   <span className="brick-state">{stateLabel}</span>
                 </li>
               );
             })}
           </ul>
           <p className="quality-note">
-            Elles se préparent toutes seules à l’ouverture du site, puis restent dans ton
-            navigateur. Aucune photo n’est envoyée.
+            {t.qualityNote}
           </p>
         </div>
       ) : null}
@@ -398,6 +402,7 @@ function QualityChip({ status }) {
 }
 
 export default function App() {
+  const { t, language, changeLanguage } = useI18n();
   const [route, setRoute] = useState(routeFromHash);
   const page = route.page;
   // Échange en cours : photo envoyée + bulle du bot (chargement, pas d'oiseau, erreur).
@@ -499,7 +504,8 @@ export default function App() {
                 ...prev,
                 bot: {
                   ...prev.bot,
-                  text: `Téléchargement des modèles d’IA… ${value} %`,
+                  text: 'loadingModels',
+                  percent: value,
                   progress: info.progress || 0,
                 },
               }
@@ -511,7 +517,7 @@ export default function App() {
         lastValue = 100;
         updateExchange((prev) =>
           prev && prev.bot.type === 'pending'
-            ? { ...prev, bot: { ...prev.bot, text: 'J’analyse la photo…', progress: null } }
+            ? { ...prev, bot: { ...prev.bot, text: 'analysingPhoto', progress: null } }
             : prev
         );
       }
@@ -523,11 +529,11 @@ export default function App() {
       if (!file || busyRef.current) return;
 
       if (!file.type || !file.type.startsWith('image/')) {
-        showError('Ce fichier n’est pas une image. Envoie une photo (JPEG, PNG, WebP…).');
+        showError('invalidImage');
         return;
       }
       if (file.size > MAX_BYTES) {
-        showError('Cette photo est trop lourde (25 Mo maximum).');
+        showError('largeImage');
         return;
       }
 
@@ -545,7 +551,7 @@ export default function App() {
         id,
         file,
         userImageUrl,
-        bot: { type: 'pending', text: 'Je regarde ta photo…', progress: null },
+        bot: { type: 'pending', text: 'pendingPhoto', progress: null },
       });
 
       try {
@@ -562,14 +568,13 @@ export default function App() {
             id,
             userImageUrl,
             result,
-            label: topBirdLabel(result),
           });
         }
       } catch (error) {
         const readFailure = error && error.message === 'IMAGE_READ';
         const text = readFailure
-          ? 'Je n’arrive pas à lire cette image. Essaie avec un fichier JPEG ou PNG.'
-          : 'Oups, je n’ai pas réussi à analyser cette photo. Vérifie ta connexion Internet (les modèles se téléchargent au premier lancement), puis réessaie.';
+          ? 'readFailure'
+          : 'analysisFailure';
         updateExchange((prev) =>
           prev && prev.id === id
             ? {
@@ -595,14 +600,14 @@ export default function App() {
       if (busyRef.current) return;
       try {
         const response = await fetch(sample.src);
-        if (!response.ok) throw new Error('Exemple introuvable');
+        if (!response.ok) throw new Error('SAMPLE_NOT_FOUND');
         const blob = await response.blob();
         const file = new File([blob], `${sample.slug}.jpg`, {
           type: blob.type || 'image/jpeg',
         });
         await handleFile(file);
       } catch {
-        showError('Impossible de charger la photo d’exemple. Réessaie ou envoie ta propre photo.');
+        showError('sampleFailure');
       }
     },
     [handleFile, showError]
@@ -619,7 +624,7 @@ export default function App() {
 
     updateExchange((prev) =>
       prev && prev.id === id
-        ? { ...prev, bot: { type: 'pending', text: 'Je regarde toute la photo…', progress: null } }
+        ? { ...prev, bot: { type: 'pending', text: 'pendingFull', progress: null } }
         : prev
     );
 
@@ -633,7 +638,6 @@ export default function App() {
         id,
         userImageUrl: current.userImageUrl,
         result,
-        label: topBirdLabel(result),
       });
     } catch (error) {
       updateExchange((prev) =>
@@ -642,7 +646,7 @@ export default function App() {
               ...prev,
               bot: {
                 type: 'error',
-                text: 'Oups, je n’ai pas réussi à analyser cette photo. Réessaie dans un instant.',
+                text: 'retryFailure',
                 detail: String(error?.message || error),
               },
             }
@@ -706,7 +710,7 @@ export default function App() {
     if (image) {
       handleFile(image);
     } else if (files.length > 0) {
-      showError('Ce fichier n’est pas une image. Envoie une photo (JPEG, PNG, WebP…).');
+      showError('invalidImage');
     }
   };
 
@@ -726,21 +730,25 @@ export default function App() {
     >
       <div className="shell">
         <header className="topbar">
-          <a className="brand" href="#/" title="Revenir à Piou">
+          <a className="brand" href="#/" title={t.backToHome}>
             <span className="logo" aria-hidden="true">
               <BirdIcon />
             </span>
             <div>
               <h1>Piou</h1>
-              <p>Ton guide des oiseaux en photo</p>
+              <p>{t.tagline}</p>
             </div>
           </a>
           <div className="topbar-tools">
             <QualityChip status={modelStatus} />
-            <span className="privacy" title="Les photos ne quittent pas ton appareil.">
+            <span className="privacy" title={t.privacy}>
               <LockIcon />
-              Analyse locale
+              {t.localAnalysis}
             </span>
+            <select className="language-select" aria-label={t.language} value={language} onChange={(event) => changeLanguage(event.target.value)}>
+              <option value="fr" lang="fr">Français</option>
+              <option value="en" lang="en">English</option>
+            </select>
           </div>
         </header>
 
@@ -754,7 +762,7 @@ export default function App() {
                     {exchange.userImageUrl ? (
                       <div className="row user-row">
                         <div className="bubble user-bubble">
-                          <img src={exchange.userImageUrl} alt="Photo envoyée" />
+                          <img src={exchange.userImageUrl} alt={t.uploadedAlt} />
                         </div>
                       </div>
                     ) : null}
@@ -773,7 +781,7 @@ export default function App() {
                   <>
                     <div className="row user-row">
                       <div className="bubble user-bubble">
-                        <img src={activeEntry.userImageUrl} alt="Photo envoyée" />
+                        <img src={activeEntry.userImageUrl} alt={t.uploadedAlt} />
                       </div>
                     </div>
                     <div className="row bot-row">
@@ -806,14 +814,10 @@ export default function App() {
                   disabled={busy}
                 >
                   <ImageIcon />
-                  {busy ? 'Analyse en cours…' : 'Envoyer une photo'}
+                  {busy ? t.analysing : t.upload}
                 </button>
-
-                 {/* Instructions d’envoi selon le type d’appareil */}
-                <p className="hint desktop-hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
-
-                <p className="hint mobile-hint">Choisis une photo dans ta galerie ou prends-en une</p>
-
+                <p className="hint desktop-hint">{t.uploadHint}</p>
+                <p className="hint mobile-hint">{t.mobileUploadHint}</p>
               </div>
             </main>
 
@@ -837,21 +841,20 @@ export default function App() {
         )}
 
         <footer className="footnote">
-          <nav className="foot-links" aria-label="Informations">
-            <a href="#/reconnaissance">Comment Piou reconnaît un oiseau</a>
+          <nav className="foot-links" aria-label={t.information}>
+            <a href="#/reconnaissance">{t.howItWorks}</a>
             <span aria-hidden="true">·</span>
-            <a href="#/credits">Crédits et licences</a>
+            <a href="#/credits">{t.credits}</a>
             <span aria-hidden="true">·</span>
-            <a href="#/signaler">Signaler un problème</a>
+            <a href="#/signaler">{t.reportProblem}</a>
             <span aria-hidden="true">·</span>
-            <a href="#/signaler?type=evolution">Proposer une évolution</a>
+            <a href="#/signaler?type=evolution">{t.suggestFeature}</a>
           </nav>
           <p>
-            Détecteur YOLOS-tiny · BioCLIP (995 espèces) + EfficientNet (525 espèces) · tes
-            photos restent sur ton appareil.
+            {t.footerDescription}
           </p>
           <p className="model-credits">
-            Modèles sous licence libre&nbsp;:{' '}
+            {t.modelCredits}{' '}
             <a href="https://huggingface.co/imageomics/bioclip" target="_blank" rel="noreferrer">
               BioCLIP
             </a>{' '}
@@ -861,7 +864,7 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              EfficientNet oiseaux
+              {t.efficientNetBirds}
             </a>{' '}
             (chriamue, MIT) ·{' '}
             <a href="https://huggingface.co/hustvl/yolos-tiny" target="_blank" rel="noreferrer">
@@ -884,7 +887,7 @@ export default function App() {
         <div className="drop-overlay" aria-hidden="true">
           <div className="drop-card">
             <ImageIcon />
-            <span>Dépose la photo ici</span>
+            <span>{t.dropPhoto}</span>
           </div>
         </div>
       ) : null}

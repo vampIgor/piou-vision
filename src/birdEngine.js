@@ -95,7 +95,7 @@ function trackComponent(name, promise) {
     (error) => {
       setComponentStatus(name, 'failed');
       // On continue avec les autres briques : l'analyse se rabat sur celles qui sont prêtes.
-      console.warn(`Brique « ${name} » indisponible`, error);
+      console.warn(`Model "${name}" unavailable`, error);
       return null;
     }
   );
@@ -135,7 +135,7 @@ function handleModelProgress(stage, event) {
 
 async function fetchEmbeddings() {
   const response = await fetch(BIOCLIP_EMBEDDINGS_URL);
-  if (!response.ok) throw new Error(`Empreintes BioCLIP introuvables (${response.status})`);
+  if (!response.ok) throw new Error(`BIOCLIP_NOT_FOUND (${response.status})`);
 
   const total = Number(response.headers.get('content-length')) || bioclipSpecies.length * BIOCLIP_DIM * 4;
   const file = 'bioclip/species.bin';
@@ -165,7 +165,7 @@ async function fetchEmbeddings() {
   reportFile(file, total, total);
 
   if (buffer.byteLength !== bioclipSpecies.length * BIOCLIP_DIM * 4) {
-    throw new Error('Fichier d’empreintes BioCLIP invalide');
+    throw new Error('BIOCLIP_INVALID');
   }
   return new Float32Array(buffer.buffer);
 }
@@ -210,7 +210,7 @@ export function loadModels(onProgress) {
         const [bioclipProcessor, bioclipModel, bioclipEmbeddings] = bioclipParts || [];
 
         if (!detector && !classifier && !bioclipParts) {
-          throw new Error('Aucun modèle d’IA n’a pu être chargé');
+          throw new Error('MODELS_UNAVAILABLE');
         }
 
         // YOLOS est beaucoup plus rapide avec une entrée réduite (384 px au lieu de 512 px),
@@ -552,7 +552,7 @@ async function classify(models, input) {
     return { predictions, agree: false };
   }
 
-  throw new Error('Aucun modèle de reconnaissance n’est disponible');
+  throw new Error('RECOGNITION_UNAVAILABLE');
 }
 
 /**
