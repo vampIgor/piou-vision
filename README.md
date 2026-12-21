@@ -14,6 +14,8 @@ dans le navigateur, sans serveur ni compte.
   plus probables, parmi près de 1 000 espèces (dont les oiseaux de France).
 - **Confiance** : quand les deux modèles sont d'accord sur la première espèce,
   Piou l'indique (« Les deux modèles sont d'accord »).
+- **Famille** : Piou affiche la famille de l'oiseau (Corvidés, Paridés, Sittidés…)
+  quand elle est connue, déduite de l'espèce grâce à la taxonomie GBIF.
 - **Qualité du site** : un badge en haut de page montre combien des 3 briques
   d'IA sont prêtes (« Qualité complète », « Bonne qualité », « Qualité
   limitée »). Un clic explique ce que cela veut dire.
@@ -107,7 +109,7 @@ Sites. Ils ne sont pas utiles ailleurs.
 │  ├─ styles.css                 styles (mobile et ordinateur)
 │  └─ data/
 │     ├─ birds.json              liste des espèces (noms)
-│     ├─ bioclipSpecies.json     espèces BioCLIP + libellés du petit modèle
+│     ├─ bioclipSpecies.json     espèces BioCLIP, libellés du petit modèle et famille
 │     └─ samples.js              photos d'exemple et leurs crédits
 ├─ public/
 │  ├─ models/bioclip-species.bin empreintes des 995 espèces pour BioCLIP
@@ -136,7 +138,9 @@ Sites. Ils ne sont pas utiles ailleurs.
 
 Le résultat est indicatif : l'IA peut se tromper, surtout si la photo est
 floue, si l'oiseau est petit ou s'il est rare. Certaines espèces n'ont pas
-encore de nom français dans la liste.
+encore de nom français dans la liste. La famille est affichée pour les espèces
+présentes dans la table (toutes celles de BioCLIP) ; elle ne l'est pas pour les
+espèces reconnues par le seul petit classifieur.
 
 ## Licence et crédits
 
@@ -147,6 +151,7 @@ gardent leurs propres licences :
 - EfficientNet oiseaux : MIT (chriamue)
 - YOLOS-tiny : Apache 2.0 (HUST Vision Lab)
 - Transformers.js : Apache 2.0 (Hugging Face)
+- Familles d'oiseaux : GBIF Backbone Taxonomy, CC BY 4.0 (GBIF)
 
 Photos d'exemple : Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0),
 Acarpentier (CC BY 3.0) — via Wikimedia Commons.

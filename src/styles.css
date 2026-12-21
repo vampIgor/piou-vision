@@ -827,6 +827,13 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.bird-family {
+  margin-top: 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3f5e50;
+}
+
 .bird-consensus {
   margin-top: 8px;
   font-size: 12.5px;
@@ -901,6 +908,11 @@ button:focus-visible {
   flex: 0 0 auto;
   color: #7a8178;
   font-variant-numeric: tabular-nums;
+}
+
+.alt-family {
+  font-size: 12px;
+  color: #8b8f85;
 }
 
 .disclaimer {
@@ -1610,6 +1622,10 @@ button:focus-visible {
 
   .bird-name {
     font-size: 19px;
+  }
+
+  .bird-family {
+    font-size: 12px;
   }
 
   .conf-chip {

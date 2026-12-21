@@ -395,6 +395,7 @@ async function classifySmall(classifier, input) {
       sci: null,
       en: species.en,
       fr: species.fr,
+      family: null,
       score: prediction.score,
       speciesIndex: labelToSpeciesIndex.has(normalized)
         ? labelToSpeciesIndex.get(normalized)
@@ -477,6 +478,7 @@ function fusePredictions(small, bioclip) {
       sci: species.sci,
       en: species.en,
       fr: species.fr,
+      family: species.family || null,
       score: BIOCLIP_WEIGHT * candidate.bio + SMALL_WEIGHT * candidate.small,
     });
   }
@@ -489,6 +491,7 @@ function fusePredictions(small, bioclip) {
       sci: null,
       en: prediction.en,
       fr: prediction.fr,
+      family: null,
       score: SMALL_WEIGHT * prediction.score,
     });
   }
@@ -529,6 +532,7 @@ async function classify(models, input) {
         sci: species.sci,
         en: species.en,
         fr: species.fr,
+        family: species.family || null,
         score: bioclip.probs[index],
       };
     });
@@ -542,6 +546,7 @@ async function classify(models, input) {
       sci: prediction.sci,
       en: prediction.en,
       fr: prediction.fr,
+      family: prediction.family,
       score: prediction.score,
     }));
     return { predictions, agree: false };
@@ -565,7 +570,7 @@ async function classify(models, input) {
  *         box: { xmin: number, ymin: number, xmax: number, ymax: number } | null,
  *         detScore: number | null,
  *         agree: boolean,
- *         predictions: Array<{ label: string, sci: string | null, en: string | null, fr: string | null, score: number }>
+ *         predictions: Array<{ label: string, sci: string | null, en: string | null, fr: string | null, family: string | null, score: number }>
  *       }>
  *     }
  * >}

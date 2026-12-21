@@ -182,12 +182,10 @@ export default function HowItWorks() {
       <h3>Et la famille de l’oiseau&nbsp;?</h3>
       <div className="info-callout">
         <p>
-          <strong>Aujourd’hui, Piou ne reconnaît pas la famille de l’oiseau.</strong> Il s’arrête à
-          l’espèce&nbsp;: il donne son nom courant en français, en anglais, et son nom scientifique
-          pour les espèces BioCLIP.
-        </p>
-        <p>
-          Aucune reconnaissance de famille n’est faite par le site ni par les modèles utilisés.
+          <strong>Piou affiche la famille de l’oiseau quand elle est connue.</strong> Elle est
+          déduite de l’espèce reconnue&nbsp;: une fois l’espèce trouvée (par exemple Geai des
+          chênes), Piou lit sa famille dans une table de correspondance (ici Corvidés). Les
+          modèles d’IA ne prédisent pas la famille.
         </p>
       </div>
       <p>
@@ -196,13 +194,15 @@ export default function HowItWorks() {
         les cygnes. Le Faucon pèlerin, lui, appartient à la famille des Falconidés.
       </p>
       <p>
-        Pour afficher la famille, il faudrait ajouter une table de correspondance entre chaque
-        espèce et sa famille, fondée sur une source taxonomique de référence. Cette information
-        n’est pas encore dans le projet&nbsp;: ni les modèles, ni les listes d’espèces du site ne
-        contiennent la famille. Le jour où elle sera ajoutée, elle sera déduite de l’espèce
-        reconnue&nbsp;: une fois l’espèce trouvée (par exemple Canard colvert), il suffira de lire
-        sa famille dans la table (Anatidés). Les modèles d’IA n’auraient pas besoin d’apprendre
-        les familles.
+        La table espèce → famille est construite à partir de la taxonomie de référence{' '}
+        <a href="https://www.gbif.org" target="_blank" rel="noreferrer">
+          GBIF
+        </a>{' '}
+        (GBIF Backbone Taxonomy, licence CC BY 4.0). Elle couvre toutes les espèces de la liste
+        BioCLIP. Pour une espèce absente de la table (par exemple une espèce reconnue par le seul
+        petit classifieur), aucune famille n’est affichée. Les noms français des familles sont les
+        noms d’usage (Corvidés, Paridés, Sittidés…) ou leur forme française en «&nbsp;-idés&nbsp;».
+        La famille s’affiche sous le nom de l’oiseau et à côté des autres possibilités.
       </p>
 
       <div className="info-actions">

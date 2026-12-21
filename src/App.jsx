@@ -156,6 +156,7 @@ function BirdMatch({ bird, showNumber }) {
 
   const name = top.fr || top.en || top.sci;
   const subtitle = top.fr ? top.en || top.sci : 'Nom anglais';
+  const family = top.family || null;
   const level = confidence(top.score);
   const alternatives = bird.predictions.slice(1, 3);
 
@@ -173,6 +174,7 @@ function BirdMatch({ bird, showNumber }) {
         <div className="bird-title">
           <div className="bird-name">{name}</div>
           <div className="bird-sub">{subtitle}</div>
+          {family ? <div className="bird-family">Famille&nbsp;: {family}</div> : null}
         </div>
         <span className={`conf-chip ${level.tone}`}>
           {level.label} · {toPercent(top.score)}&nbsp;%
@@ -192,7 +194,12 @@ function BirdMatch({ bird, showNumber }) {
           <span className="alts-label">Autres possibilités</span>
           {alternatives.map((prediction) => (
             <div className="alt-row" key={prediction.label}>
-              <span>{prediction.fr || prediction.en}</span>
+              <span>
+                {prediction.fr || prediction.en}
+                {prediction.family ? (
+                  <span className="alt-family"> · {prediction.family}</span>
+                ) : null}
+              </span>
               <span className="alt-score">{toPercent(prediction.score)}&nbsp;%</span>
             </div>
           ))}

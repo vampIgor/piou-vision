@@ -82,6 +82,23 @@ export default function Credits() {
         (MIT) et <a href="https://vite.dev" target="_blank" rel="noreferrer">Vite 8</a> (MIT).
       </p>
 
+      <h3>Noms et familles d’oiseaux</h3>
+      <p>
+        Les noms français et anglais des espèces viennent des jeux de données des modèles
+        (EfficientNet oiseaux et BioCLIP). La famille de chaque oiseau (Corvidés, Paridés…) est
+        déduite de son espèce avec la taxonomie de référence{' '}
+        <a href="https://www.gbif.org" target="_blank" rel="noreferrer">
+          GBIF
+        </a>{' '}
+        (GBIF Backbone Taxonomy,{' '}
+        <a href="https://www.gbif.org/terms" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>
+        ). La table espèce → famille est embarquée dans le site&nbsp;: aucune donnée n’est demandée
+        à GBIF pendant l’analyse. Les noms français des familles reprennent les noms d’usage ou
+        leur forme française en «&nbsp;-idés&nbsp;».
+      </p>
+
       <h3>API et services en ligne</h3>
       <p>Piou contacte seulement ces services&nbsp;:</p>
       <ul>
@@ -133,8 +150,9 @@ export default function Credits() {
       <h3>Licences</h3>
       <p>
         Le code de Piou est sous <strong>licence MIT</strong>. Les modèles d’IA, eux, gardent leur
-        propre licence (indiquée dans la liste ci-dessus). Le texte de la licence MIT du projet est
-        dans le fichier{' '}
+        propre licence (indiquée dans la liste ci-dessus). La table des familles vient de GBIF
+        Backbone Taxonomy (CC BY 4.0), voir «&nbsp;Noms et familles d’oiseaux&nbsp;». Le texte de la
+        licence MIT du projet est dans le fichier{' '}
         <a
           href="https://github.com/vampIgor/piou-vision/blob/main/LICENSE"
           target="_blank"
