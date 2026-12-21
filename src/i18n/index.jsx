@@ -1,21 +1,41 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import fr from './fr.js';
 import en from './en.js';
+import es from './es.js';
+import pt from './pt.js';
+import zh from './zh.js';
+import hi from './hi.js';
+import ar from './ar.js';
 
-const translations = { fr, en };
+const translations = { fr, en, es, pt, zh, hi, ar };
+const SUPPORTED = Object.keys(translations);
 const STORAGE_KEY = 'piou-language';
 const I18nContext = createContext(null);
 
-// La préférence enregistrée est prioritaire ; sinon, la langue du navigateur.
+// Language options for the header selector. Each label is written in its own language.
+export const LANGUAGES = [
+  { code: 'fr', label: 'Français' },
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+  { code: 'pt', label: 'Português' },
+  { code: 'zh', label: '简体中文' },
+  { code: 'hi', label: 'हिन्दी' },
+  { code: 'ar', label: 'العربية' },
+];
+
+// Saved preference first; otherwise the browser language, falling back to French.
 function initialLanguage() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'fr' || saved === 'en') return saved;
+    if (SUPPORTED.includes(saved)) return saved;
   } catch {
-    // Le navigateur peut bloquer localStorage.
+    // localStorage can be blocked by the browser.
   }
-  return typeof navigator !== 'undefined' &&
-    navigator.language.toLowerCase().startsWith('en') ? 'en' : 'fr';
+  if (typeof navigator !== 'undefined') {
+    const code = navigator.language.toLowerCase().split('-')[0];
+    if (SUPPORTED.includes(code)) return code;
+  }
+  return 'fr';
 }
 
 export function I18nProvider({ children }) {
@@ -23,17 +43,18 @@ export function I18nProvider({ children }) {
   const t = translations[language];
 
   function changeLanguage(next) {
-    if (next !== 'fr' && next !== 'en') return;
+    if (!SUPPORTED.includes(next)) return;
     setLanguage(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
-      // Le choix reste actif même sans stockage.
+      // The choice stays active even without storage.
     }
   }
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.title = t.pageTitle;
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.pageDescription);
   }, [language, t]);
@@ -51,7 +72,7 @@ export function useI18n() {
   return context;
 }
 
-// Les détails techniques connus sont traduits sans perdre le code d’origine.
+// Known technical details are translated while keeping the original code.
 export function translateEngineError(detail, t) {
   const match = String(detail).match(/^([A-Z_]+)(.*)$/);
   if (!match || !t.engineErrors[match[1]]) return detail;

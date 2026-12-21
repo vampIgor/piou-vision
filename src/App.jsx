@@ -5,7 +5,7 @@ import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
 import HowItWorks from './HowItWorks.jsx';
 import Credits from './Credits.jsx';
 import ReportForm from './ReportForm.jsx';
-import { useI18n, translateEngineError } from './i18n/index.jsx';
+import { useI18n, translateEngineError, LANGUAGES } from './i18n/index.jsx';
 import { getSpeciesName, getFamilyName } from './species.js';
 
 const MAX_BYTES = 25 * 1024 * 1024;
@@ -159,7 +159,7 @@ function BirdMatch({ bird, showNumber }) {
   if (!top) return null;
 
   const name = getSpeciesName(top, language);
-  const subtitle = language === 'en' ? (top.sci !== name ? top.sci : null) : (top.fr ? top.en || top.sci : t.englishName);
+  const subtitle = language === 'fr' ? (top.fr ? top.en || top.sci : t.englishName) : (top.sci !== name ? top.sci : null);
   const family = getFamilyName(top.family, language);
   const level = confidence(top.score, t);
   const alternatives = bird.predictions.slice(1, 3);
@@ -746,8 +746,9 @@ export default function App() {
               {t.localAnalysis}
             </span>
             <select className="language-select" aria-label={t.language} value={language} onChange={(event) => changeLanguage(event.target.value)}>
-              <option value="fr" lang="fr">Français</option>
-              <option value="en" lang="en">English</option>
+              {LANGUAGES.map(({ code, label }) => (
+                <option key={code} value={code} lang={code}>{label}</option>
+              ))}
             </select>
           </div>
         </header>
