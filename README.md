@@ -161,3 +161,20 @@ Acarpentier (CC BY 3.0) — via Wikimedia Commons.
 Merci à [Freebuff](https://freebuff.com/?ref=ref-ed76c375-d191-4998-b6d6-519d7406b506&via=rewards_link),
 à l'origine de la création de cette application : l'idée, le code et les
 améliorations ont été réalisés avec Freebuff.
+
+
+## Langues / Languages
+
+L’interface est disponible en français et en anglais. La langue du navigateur
+est utilisée à la première visite : anglais si elle commence par `en`, français
+sinon. Le sélecteur de langue dans l’en-tête permet de changer ce choix, enregistré
+dans `localStorage`. Les traductions sont regroupées dans `src/i18n/fr.js` et
+`src/i18n/en.js`, sans dépendance supplémentaire.
+
+Piou is available in French and English. It uses the browser language on the
+first visit: English if it starts with `en`, French otherwise. The header language
+selector saves your preference locally. English identification results use the
+English species name when available, otherwise the scientific name.
+
+Pour vérifier / To verify: change languages, reload, test an example photo,
+open the information and report pages, then run `npm run build`.

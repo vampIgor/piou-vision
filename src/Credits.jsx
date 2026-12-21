@@ -1,67 +1,68 @@
-const MODELS = [
-  {
-    name: 'YOLOS-tiny',
-    href: 'https://huggingface.co/Xenova/yolos-tiny',
-    role: 'Repère les oiseaux sur la photo',
-    description:
-      'Détecteur d’objets. La version utilisée est une conversion quantifiée (q8) de hustvl/yolos-tiny, pour aller plus vite dans le navigateur.',
-    author: 'HUST Vision Lab (conversion Xenova)',
-    license: 'Apache 2.0',
-  },
-  {
-    name: 'EfficientNet oiseaux',
-    href: 'https://huggingface.co/chriamue/bird-species-classifier',
-    role: 'Classe l’oiseau parmi 525 espèces',
-    description:
-      'Le « petit classifieur ». Il regarde le carré de l’oiseau et donne ses 5 espèces les plus probables. Il pèse 30 % dans le score final.',
-    author: 'chriamue',
-    license: 'MIT',
-  },
-  {
-    name: 'BioCLIP',
-    href: 'https://huggingface.co/imageomics/bioclip',
-    role: 'Compare la photo à 995 espèces',
-    description:
-      'Modèle zéro-shot : il transforme l’image en empreinte et la compare aux empreintes de texte des espèces. Le site utilise son encodeur d’image au format ONNX (TomHarteveld/bioclip-vision-onnx) et un fichier d’empreintes par espèce, public/models/bioclip-species.bin (995 × 512 nombres). Il pèse 70 % dans le score final.',
-    author: 'Imageomics',
-    license: 'MIT',
-  },
-  {
-    name: 'Transformers.js',
-    href: 'https://github.com/huggingface/transformers.js',
-    role: 'Fait tourner les modèles dans le navigateur',
-    description:
-      'Bibliothèque qui télécharge les modèles, les garde en cache et lance les calculs. C’est elle qui relie l’interface aux modèles d’IA.',
-    author: 'Hugging Face',
-    license: 'Apache 2.0',
-  },
-  {
-    name: 'ONNX Runtime Web',
-    href: 'https://github.com/microsoft/onnxruntime',
-    role: 'Moteur de calcul des modèles',
-    description:
-      'Exécute les modèles au format ONNX avec WebAssembly. Le fichier .wasm (environ 26 Mo) est chargé depuis jsDelivr, dans une version figée.',
-    author: 'Microsoft',
-    license: 'MIT',
-  },
-];
+import { useI18n } from './i18n/index.jsx';
+
+function getModels(t) {
+  return [
+    {
+      name: 'YOLOS-tiny',
+      href: 'https://huggingface.co/Xenova/yolos-tiny',
+      role: t.creditModel1,
+      description:
+        t.creditModel2,
+      author: 'HUST Vision Lab (conversion Xenova)',
+      license: 'Apache 2.0',
+    },
+    {
+      name: t.creditModel0,
+      href: 'https://huggingface.co/chriamue/bird-species-classifier',
+      role: t.creditModel3,
+      description:
+        t.creditModel4,
+      author: 'chriamue',
+      license: 'MIT',
+    },
+    {
+      name: 'BioCLIP',
+      href: 'https://huggingface.co/imageomics/bioclip',
+      role: t.creditModel5,
+      description:
+        t.creditModel6,
+      author: 'Imageomics',
+      license: 'MIT',
+    },
+    {
+      name: 'Transformers.js',
+      href: 'https://github.com/huggingface/transformers.js',
+      role: t.creditModel7,
+      description:
+        t.creditModel8,
+      author: 'Hugging Face',
+      license: 'Apache 2.0',
+    },
+    {
+      name: 'ONNX Runtime Web',
+      href: 'https://github.com/microsoft/onnxruntime',
+      role: t.creditModel9,
+      description:
+        t.creditModel10,
+      author: 'Microsoft',
+      license: 'MIT',
+    },
+  ];
+}
 
 export default function Credits() {
+  const { t } = useI18n();
+  const p = t.creditsPage;
   return (
     <article className="info-page">
-      <a className="back-link" href="#/">
-        ← Retour à Piou
-      </a>
+      <a className="back-link" href="#/">{p.text0}</a>
 
-      <h2>Crédits&nbsp;: API, modèles et licences</h2>
-      <p className="lead">
-        Piou s’appuie sur des modèles d’intelligence artificielle libres et sur quelques services
-        en ligne. Voici lesquels, à quoi ils servent, qui les a faits et sous quelle licence.
-      </p>
+      <h2>{p.text1}</h2>
+      <p className="lead">{p.text2}</p>
 
-      <h3>Modèles et outils d’IA</h3>
+      <h3>{p.text3}</h3>
       <div className="info-grid">
-        {MODELS.map((model) => (
+        {getModels(t).map((model) => (
           <div className="credit-card" key={model.name}>
             <h4>
               <a href={model.href} target="_blank" rel="noreferrer">
@@ -77,82 +78,51 @@ export default function Credits() {
           </div>
         ))}
       </div>
-      <p>
-        Outils de l’interface&nbsp;: <a href="https://react.dev" target="_blank" rel="noreferrer">React 19</a>{' '}
-        (MIT) et <a href="https://vite.dev" target="_blank" rel="noreferrer">Vite 8</a> (MIT).
+      <p>{p.text5}<a href="https://react.dev" target="_blank" rel="noreferrer">React 19</a>{' '}{p.text7}<a href="https://vite.dev" target="_blank" rel="noreferrer">Vite 8</a> (MIT).
       </p>
 
-      <h3>Noms et familles d’oiseaux</h3>
-      <p>
-        Les noms français et anglais des espèces viennent des jeux de données des modèles
-        (EfficientNet oiseaux et BioCLIP). La famille de chaque oiseau (Corvidés, Paridés…) est
-        déduite de son espèce avec la taxonomie de référence{' '}
+      <h3>{p.text10}</h3>
+      <p>{p.text11}{' '}
         <a href="https://www.gbif.org" target="_blank" rel="noreferrer">
           GBIF
         </a>{' '}
         (GBIF Backbone Taxonomy,{' '}
         <a href="https://www.gbif.org/terms" target="_blank" rel="noreferrer">
           CC BY 4.0
-        </a>
-        ). La table espèce → famille est embarquée dans le site&nbsp;: aucune donnée n’est demandée
-        à GBIF pendant l’analyse. Les noms français des familles reprennent les noms d’usage ou
-        leur forme française en «&nbsp;-idés&nbsp;».
-      </p>
+        </a>{p.text15}</p>
 
-      <h3>API et services en ligne</h3>
-      <p>Piou contacte seulement ces services&nbsp;:</p>
+      <h3>{p.text16}</h3>
+      <p>{p.text17}</p>
       <ul>
         <li>
           <strong>
             <a href="https://huggingface.co" target="_blank" rel="noreferrer">
               Hugging Face Hub
             </a>
-          </strong>
-          &nbsp;: le site y télécharge les modèles d’IA et le processeur d’images au premier
-          lancement (environ 135 Mo). Aucune photo n’est envoyée à ce service.
-        </li>
+          </strong>{p.text19}</li>
         <li>
           <strong>
             <a href="https://www.jsdelivr.com" target="_blank" rel="noreferrer">
               jsDelivr
             </a>
-          </strong>
-          &nbsp;: réseau de diffusion (CDN) qui fournit le moteur WebAssembly d’ONNX Runtime
-          (environ 26 Mo), dans une version figée.
-        </li>
+          </strong>{p.text21}</li>
         <li>
           <strong>
             <a href="https://forminit.com" target="_blank" rel="noreferrer">
               Forminit
             </a>
-          </strong>
-          &nbsp;: utilisé seulement si tu envoies un message avec le{' '}
-          <a href="#/signaler">formulaire de signalement</a>. Ton message, la photo que tu ajoutes
-          éventuellement, ton navigateur et le détail technique sont alors transmis à Forminit, qui
-          les envoie par e-mail à l’auteur du site. Les messages sont hébergés dans l’Union
-          européenne.
-        </li>
+          </strong>{p.text23}{' '}
+          <a href="#/signaler">{p.text24}</a>{p.text25}</li>
         <li>
-          <strong>Wikimedia Commons</strong>&nbsp;: source des trois photos d’exemple. Crédits&nbsp;:
-          Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0) et Acarpentier (CC BY 3.0).
-        </li>
+          <strong>Wikimedia Commons</strong>{p.text27}</li>
       </ul>
       <div className="info-callout">
         <p>
-          <strong>Aucune photo d’identification n’est envoyée.</strong> Piou n’envoie ni ta photo,
-          ni un extrait, ni le résultat à un serveur pendant l’analyse. Seul le formulaire de
-          signalement, si tu l’utilises, envoie ton message et la photo que tu y ajoutes. Il n’y a
-          ni compte, ni cookie de suivi, ni publicité. Une fois les modèles téléchargés, l’analyse
-          fonctionne sans réseau.
-        </p>
+          <strong>{p.text28}</strong>{p.text29}</p>
       </div>
 
-      <h3>Licences</h3>
-      <p>
-        Le code de Piou est sous <strong>licence MIT</strong>. Les modèles d’IA, eux, gardent leur
-        propre licence (indiquée dans la liste ci-dessus). La table des familles vient de GBIF
-        Backbone Taxonomy (CC BY 4.0), voir «&nbsp;Noms et familles d’oiseaux&nbsp;». Le texte de la
-        licence MIT du projet est dans le fichier{' '}
+      <h3>{p.text30}</h3>
+      <p>{p.text31}<strong>{p.text32}</strong>{p.text33}{' '}
         <a
           href="https://github.com/vampIgor/piou-vision/blob/main/LICENSE"
           target="_blank"
@@ -162,32 +132,28 @@ export default function Credits() {
         </a>
         .
       </p>
-      <p>
-        Le code source complet est sur{' '}
+      <p>{p.text36}{' '}
         <a href="https://github.com/vampIgor/piou-vision" target="_blank" rel="noreferrer">
           github.com/vampIgor/piou-vision
         </a>
         .
       </p>
 
-      <h3>Remerciements</h3>
-      <p>
-        Piou a été créé avec{' '}
+      <h3>{p.text39}</h3>
+      <p>{p.text40}{' '}
         <a
           href="https://freebuff.com/?ref=ref-ed76c375-d191-4998-b6d6-519d7406b506&via=rewards_link"
           target="_blank"
           rel="noreferrer"
         >
           Freebuff
-        </a>
-        . Merci aussi aux auteurs des modèles, des bibliothèques et des photos libres utilisés.
-      </p>
+        </a>{p.text42}</p>
 
       <div className="info-actions">
-        <a href="#/reconnaissance">Comment Piou reconnaît un oiseau</a>
-        <a href="#/signaler">Signaler un problème</a>
-        <a href="#/signaler?type=evolution">Proposer une évolution</a>
-        <a href="#/">Retour à Piou</a>
+        <a href="#/reconnaissance">{p.text43}</a>
+        <a href="#/signaler">{p.text44}</a>
+        <a href="#/signaler?type=evolution">{p.text45}</a>
+        <a href="#/">{p.text46}</a>
       </div>
     </article>
   );

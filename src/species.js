@@ -27,3 +27,17 @@ export function getSpecies(rawLabel) {
   if (info) return { en: info.en, fr: info.fr || null };
   return { en: prettyEnglish(label), fr: null };
 }
+
+
+// Sélectionne le nom selon la langue, sans modifier les prédictions.
+export function getSpeciesName(species, language = 'fr') {
+  if (language === 'en') return species?.en || species?.sci || 'Bird';
+  return species?.fr || species?.en || species?.sci || 'Oiseau';
+}
+
+// Les familles françaises de la table GBIF utilisent le suffixe -idés.
+export function getFamilyName(family, language = 'fr') {
+  if (!family || language !== 'en') return family;
+  if (family === 'Pélicanidés') return 'Pelecanidae';
+  return family.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ides$/, 'idae');
+}
