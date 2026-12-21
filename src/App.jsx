@@ -808,7 +808,12 @@ export default function App() {
                   <ImageIcon />
                   {busy ? 'Analyse en cours…' : 'Envoyer une photo'}
                 </button>
-                <p className="hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
+
+                  {/* Device-specific upload instructions */}
+                <p className="hint desktop-hint">ou glisse-dépose une image ici · Ctrl + V pour coller</p>
+
+                <p className="hint mobile-hint"> Choisis une photo dans ta galerie ou prends-en une</p>
+
               </div>
             </main>
 
