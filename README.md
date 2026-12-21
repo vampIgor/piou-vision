@@ -183,3 +183,10 @@ Acarpentier (CC BY 3.0) — via Wikimedia Commons.
 Thanks to [Freebuff](https://freebuff.com/?ref=ref-ed76c375-d191-4998-b6d6-519d7406b506&via=rewards_link),
 which started this application: the idea, the code and the improvements were
 made with Freebuff.
+
+## Contributors
+
+Thanks to everyone who contributes to Piou:
+
+- [Pedro Joaquim (@pedro-joaquim244)](https://github.com/pedro-joaquim244) —
+  mobile-friendly upload hint (#13) and English interface (#15).

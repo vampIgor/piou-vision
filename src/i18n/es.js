@@ -119,6 +119,7 @@ export default {
   "creditModel8": "Biblioteca que descarga los modelos, los guarda en caché y lanza los cálculos. Es la que enlaza la interfaz con los modelos de IA.",
   "creditModel9": "Motor de cálculo de los modelos",
   "creditModel10": "Ejecuta los modelos en formato ONNX con WebAssembly. El archivo .wasm (unos 26 MB) se carga desde jsDelivr, en una versión fija.",
+  "contributorsThanks": "Gracias a las personas que contribuyen al proyecto:",
   "welcomeTitle": "¡Hola! ¿Qué ave es esta?",
   "welcomeText": "Envíame una foto. Detecto el ave y cruzo dos modelos de IA para darte su nombre entre casi 1 000 especies, incluidas las aves de Francia.",
   "welcomeTip": "Para un buen resultado: una foto nítida, con el ave bastante grande en la imagen.",
