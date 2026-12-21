@@ -8,8 +8,9 @@ Notes for AI coding agents working on Piou.
   identifiers and documentation.
 - Existing comments are mostly in French. Leave them as they are, unless you
   change the code they describe; then write the new comment in English.
-- Visible UI text must not be hardcoded. Add it to both `src/i18n/fr.js` and
-  `src/i18n/en.js` with the same keys, and read it through `useI18n()`.
+- Visible UI text must not be hardcoded. Add it to every dictionary in
+  `src/i18n/` (`fr`, `en`, `es`, `pt`, `zh`, `hi`, `ar`) with the same keys, and
+  read it through `useI18n()`.
 
 ## Project
 

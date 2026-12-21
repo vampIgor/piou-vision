@@ -29,15 +29,17 @@ export function getSpecies(rawLabel) {
 }
 
 
-// Sélectionne le nom selon la langue, sans modifier les prédictions.
+// Picks the displayed species name for the current language, without changing predictions.
+// Only French and English names exist in the data; other languages fall back to English
+// and then to the scientific name.
 export function getSpeciesName(species, language = 'fr') {
-  if (language === 'en') return species?.en || species?.sci || 'Bird';
-  return species?.fr || species?.en || species?.sci || 'Oiseau';
+  if (language === 'fr') return species?.fr || species?.en || species?.sci || 'Oiseau';
+  return species?.en || species?.sci || 'Bird';
 }
 
-// Les familles françaises de la table GBIF utilisent le suffixe -idés.
+// The GBIF family table uses French names ending in -idés; other languages show Latin names.
 export function getFamilyName(family, language = 'fr') {
-  if (!family || language !== 'en') return family;
+  if (!family || language === 'fr') return family;
   if (family === 'Pélicanidés') return 'Pelecanidae';
   return family.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ides$/, 'idae');
 }

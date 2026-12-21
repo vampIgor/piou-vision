@@ -45,12 +45,18 @@ in the browser cache on the device. An analysis takes about 3 seconds.
 
 ## Languages
 
-The interface is available in French and English. On the first visit, the
-browser language is used: English if it starts with `en`, French otherwise. The
+The interface is available in French, English, Spanish, Portuguese, Simplified
+Chinese, Hindi and Arabic. On the first visit, the browser language is used (its
+base code: `es-MX` gives `es`); unsupported languages fall back to French. The
 language selector in the header changes this choice, saved in `localStorage`
-(under `piou-language`). Translations live in `src/i18n/fr.js` and
-`src/i18n/en.js`, with no extra dependency. English results use the English
-species name when available, otherwise the scientific name.
+(under `piou-language`). Translations live in `src/i18n/` (`fr.js`, `en.js`,
+`es.js`, `pt.js`, `zh.js`, `hi.js`, `ar.js`), with no extra dependency. Arabic
+switches the page to right-to-left.
+
+Species names come in French and English only. French results use the French
+name when available; other languages use the English name when available,
+otherwise the scientific name. Family names are shown in Latin except in
+French. Any new visible text must be added to every dictionary.
 
 ## Run the project on your computer
 
@@ -118,10 +124,9 @@ Sites. They are not useful anywhere else.
 │  ├─ HowItWorks.jsx             “How Piou identifies a bird” page
 │  ├─ Credits.jsx                credits and licenses page
 │  ├─ ReportForm.jsx             report form (Forminit)
-│  ├─ i18n/                      French and English translations
-│  │  ├─ fr.js                   French dictionary
-│  │  ├─ en.js                   English dictionary
-│  │  └─ index.jsx               language provider and selector logic
+│  ├─ i18n/                      translations and language provider
+│  │  ├─ fr.js, en.js, es.js, pt.js, zh.js, hi.js, ar.js
+│  │  └─ index.jsx               language detection, provider and selector list
 │  ├─ icons.jsx                  SVG icons
 │  ├─ styles.css                 styles (mobile and desktop)
 │  └─ data/

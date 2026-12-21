@@ -122,7 +122,7 @@ button:focus-visible {
 }
 
 .topbar-tools {
-  margin-left: auto;
+  margin-inline-start: auto;
   position: relative;
   display: flex;
   align-items: center;
@@ -214,7 +214,7 @@ button:focus-visible {
 .quality-panel {
   position: absolute;
   top: calc(100% + 8px);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 30;
   width: min(330px, calc(100vw - 36px));
   padding: 14px 16px;
@@ -842,7 +842,7 @@ button:focus-visible {
 }
 
 .conf-chip {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding: 4px 10px;
   border-radius: 999px;
   font-size: 12px;
@@ -1224,7 +1224,7 @@ button:focus-visible {
 .info-page ul,
 .info-page ol {
   margin: 0 0 12px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1645,7 +1645,7 @@ button:focus-visible {
   }
 
   .conf-chip {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   .composer {
@@ -1740,7 +1740,7 @@ button:focus-visible {
   }
 }
 
-/* Sélecteur de langue : reprend le style des contrôles de l’en-tête. */
+/* Language selector: uses the same style as the header controls. */
 .language-select {
   font: inherit;
   font-size: 12px;
@@ -1755,10 +1755,41 @@ button:focus-visible {
   cursor: pointer;
 }
 
-/* Indicateur visible pour la navigation au clavier. */
+/* Visible focus indicator for keyboard navigation. */
 .language-select:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
-}@media (max-width: 440px) {
-  .topbar-tools { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+@media (max-width: 440px) {
+  .topbar-tools {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+/* Right-to-left layout for Arabic. */
+[dir='rtl'] .sample {
+  text-align: right;
+}
+
+[dir='rtl'] .bot-row .bubble.bot {
+  border-radius: 20px 20px 20px 6px;
+}
+
+[dir='rtl'] .user-bubble {
+  border-radius: 20px 20px 6px 20px;
+}
+
+[dir='rtl'] .quality-panel {
+  text-align: right;
+}
+
+[dir='rtl'] .info-page ol.steps li {
+  padding: 12px 48px 12px 16px;
+}
+
+[dir='rtl'] .info-page ol.steps li::before {
+  left: auto;
+  right: 13px;
 }
