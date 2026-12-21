@@ -110,7 +110,7 @@ Sites. Ils ne sont pas utiles ailleurs.
 │  └─ data/
 │     ├─ birds.json              liste des espèces (noms)
 │     ├─ bioclipSpecies.json     espèces BioCLIP, libellés du petit modèle et famille
-│     └─ samples.js              photos d'exemple et leurs crédits
+│     └─ samples.js              photos d'exemple
 ├─ public/
 │  ├─ models/bioclip-species.bin empreintes des 995 espèces pour BioCLIP
 │  ├─ samples/                   photos d'exemple

@@ -126,7 +126,7 @@ export default {
   "tryExample": "Essaie avec un exemple :",
   "tryPhoto": "Essayer avec la photo :",
   "try": "essayer",
-  "sampleCreditsPrefix": "Photos d’exemple",
+  "sampleCredits": "Photos d’exemple : Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0), Acarpentier (CC BY 3.0) — via Wikimedia Commons.",
   "samples": {
     "bald-eagle": {
       "name": "Pygargue à tête blanche",

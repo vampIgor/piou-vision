@@ -20,6 +20,3 @@ export const SAMPLES = [
     hint: "Oiseau d'eau",
   },
 ];
-
-export const SAMPLE_CREDITS =
-  'Photos d’exemple : Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0), Acarpentier (CC BY 3.0) — via Wikimedia Commons.';

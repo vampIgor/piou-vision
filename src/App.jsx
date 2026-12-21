@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { analysePhoto, preloadModels, subscribeModelStatus } from './birdEngine.js';
-import { SAMPLES, SAMPLE_CREDITS } from './data/samples.js';
+import { SAMPLES } from './data/samples.js';
 import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
 import HowItWorks from './HowItWorks.jsx';
 import Credits from './Credits.jsx';
@@ -89,7 +89,7 @@ function WelcomeCard({ onPick, busy }) {
             </button>
           ))}
         </div>
-        <p className="credits">{t.sampleCreditsPrefix}{SAMPLE_CREDITS.slice(SAMPLE_CREDITS.indexOf(" :"))}</p>
+        <p className="credits">{t.sampleCredits}</p>
       </div>
     </div>
   );

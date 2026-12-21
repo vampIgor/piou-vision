@@ -71,7 +71,7 @@ export default {
     "text71": "family",
     "text72": " groups several closely related species. For example, the mallard belongs to the Anatidae family, which also includes geese and swans. The peregrine falcon belongs to the Falconidae family.",
     "text73": "The species-to-family table is built using the reference taxonomy from",
-    "text75": "(GBIF Backbone Taxonomy, CC BY 4.0 license). It covers all species in the BioCLIP list. For species absent from the table (for example, a species identified only by the small classifier), no family is displayed. French family names use common names (Corvidés, Paridés, Sittidés…) or their French “-idés” forms. The family appears below the bird’s name and next to alternative predictions.",
+    "text75": "(GBIF Backbone Taxonomy, CC BY 4.0 license). It covers all species in the BioCLIP list. For species absent from the table (for example, a species identified only by the small classifier), no family is displayed. Family names are shown in Latin (Corvidae, Paridae, Sittidae…). The family appears below the bird’s name and next to alternative predictions.",
     "text76": "Credits: APIs and models",
     "text77": "Back to Piou"
   },
@@ -84,7 +84,7 @@ export default {
     "text7": "(MIT) and ",
     "text10": "Bird names and families",
     "text11": "French and English species names come from the model datasets (EfficientNet birds and BioCLIP). Each bird’s family (Corvidae, Paridae…) is inferred from its species using the reference taxonomy from",
-    "text15": "). The species-to-family table is bundled with the site: no data is requested from GBIF during analysis. French family names use common names or their French “-idés” forms.",
+    "text15": "). The species-to-family table is bundled with the site: no data is requested from GBIF during analysis. Family names are shown in Latin (Corvidae, Paridae…).",
     "text16": "APIs and online services",
     "text17": "Piou only contacts these services:",
     "text19": ": the site downloads the AI models and image processor on the first visit (about 135 MB). No photos are sent to this service.",
@@ -126,7 +126,7 @@ export default {
   "tryExample": "Try an example:",
   "tryPhoto": "Try with the photo:",
   "try": "try",
-  "sampleCreditsPrefix": "Example photos",
+  "sampleCredits": "Example photos: Saffron Blaze (CC BY-SA 3.0), Rhododendrites (CC BY-SA 4.0), Acarpentier (CC BY 3.0) — via Wikimedia Commons.",
   "samples": {
     "bald-eagle": {
       "name": "Bald eagle",
