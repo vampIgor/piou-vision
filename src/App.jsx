@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { analysePhoto, preloadModels, subscribeModelStatus, subscribeModelProgress } from './birdEngine.js';
+import { analysePhoto, preloadModels, subscribeModelStatus, subscribeModelProgress, hasCachedModels } from './birdEngine.js';
 import { SAMPLES } from './data/samples.js';
 import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
 import HowItWorks from './HowItWorks.jsx';
@@ -438,6 +438,7 @@ export default function App() {
   });
   const [download, setDownload] = useState({ started: false, progress: 0 });
   const [showDownloadNotice, setShowDownloadNotice] = useState(false);
+  const [cachedModels, setCachedModels] = useState(null);
 
   const busyRef = useRef(false);
   const downloadRef = useRef({ started: false, progress: 0 });
@@ -463,24 +464,33 @@ export default function App() {
     []
   );
 
+  useEffect(() => {
+    let active = true;
+    hasCachedModels().then((cached) => {
+      if (active) setCachedModels(cached);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const modelsPending = QUALITY_BRICKS.some(
     (brick) => modelStatus[brick.key] === 'idle' || modelStatus[brick.key] === 'loading'
   );
 
-  // Show the first-use notice only when a real download is under way: cached
-  // models load almost instantly, so the notice must not flash on return visits.
+  // Show the first-use notice only when the model files are not cached yet and
+  // a real download is under way.
   useEffect(() => {
-    if (!modelsPending) {
+    if (!modelsPending || cachedModels !== false) {
       setShowDownloadNotice(false);
       return undefined;
     }
     if (showDownloadNotice) return undefined;
     const timer = setInterval(() => {
-      const info = downloadRef.current;
-      if (info.started && info.progress < 0.9) setShowDownloadNotice(true);
+      if (downloadRef.current.started) setShowDownloadNotice(true);
     }, 300);
     return () => clearInterval(timer);
-  }, [modelsPending, showDownloadNotice]);
+  }, [modelsPending, showDownloadNotice, cachedModels]);
 
   // Navigation entre la discussion et les pages d'information (ancre #/...).
   useEffect(() => {

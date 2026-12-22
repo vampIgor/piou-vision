@@ -96,6 +96,26 @@ export function subscribeModelProgress(listener) {
   return () => progressListeners.delete(listener);
 }
 
+// Tells whether the three main model files already exist in the browser cache,
+// so returning visitors do not see the first-use download notice.
+export async function hasCachedModels() {
+  if (typeof caches === 'undefined') return false;
+  try {
+    const cacheName = env.cacheKey || 'transformers-cache';
+    if (!(await caches.has(cacheName))) return false;
+    const cache = await caches.open(cacheName);
+    const modelUrls = [
+      `https://huggingface.co/${DETECTOR_MODEL}/resolve/main/onnx/model_quantized.onnx`,
+      `https://huggingface.co/${CLASSIFIER_MODEL}/resolve/main/onnx/model.onnx`,
+      `https://huggingface.co/${BIOCLIP_VISION_MODEL}/resolve/main/onnx/vision_model_quantized.onnx`,
+    ];
+    const matches = await Promise.all(modelUrls.map((url) => cache.match(url)));
+    return matches.every(Boolean);
+  } catch {
+    return false;
+  }
+}
+
 function trackComponent(name, promise) {
   setComponentStatus(name, 'loading');
   return promise.then(
