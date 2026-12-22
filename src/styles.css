@@ -1074,6 +1074,10 @@ button:focus-visible {
 }
 
 .foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 4px;
   color: var(--green);
   font-weight: 600;
   text-decoration: none;
@@ -1813,11 +1817,17 @@ button:focus-visible {
 
   .footnote {
     padding: 0 4px;
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .foot-links {
-    font-size: 11.5px;
+    gap: 4px 10px;
+    font-size: 13.5px;
+  }
+
+  .foot-links a {
+    min-height: 32px;
+    padding: 4px 2px;
   }
 
   .footnote p:not(.model-credits) {
@@ -1825,7 +1835,7 @@ button:focus-visible {
   }
 
   .model-credits {
-    font-size: 9.5px;
+    display: none;
   }
 }
 
