@@ -6,7 +6,7 @@ import HowItWorks from './HowItWorks.jsx';
 import Credits from './Credits.jsx';
 import ReportForm from './ReportForm.jsx';
 import { useI18n, translateEngineError, LANGUAGES } from './i18n/index.jsx';
-import { getSpeciesName, getFamilyName } from './species.js';
+import { getSpeciesName, getFamilyName, isOutsideEurope } from './species.js';
 
 const MAX_BYTES = 25 * 1024 * 1024;
 // Nombre d'identifications gardées dans l'historique (vignettes de droite).
@@ -241,6 +241,9 @@ function BirdMatch({ bird, showNumber }) {
                 {getSpeciesName(prediction, language)}
                 {prediction.family ? (
                   <span className="alt-family"> · {getFamilyName(prediction.family, language)}</span>
+                ) : null}
+                {isOutsideEurope(prediction) ? (
+                  <span className="alt-outside">{t.outsideEurope}</span>
                 ) : null}
               </span>
               <span className="alt-score">{toPercent(prediction.score)}&nbsp;%</span>

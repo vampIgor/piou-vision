@@ -64,6 +64,7 @@ export default function HowItWorks() {
           <li>{p.text47}</li>
         </ul>
         <p>{p.text48}</p>
+        <p>{p.geoNote}</p>
 
         <h3>{p.text49}</h3>
         <p>{p.text50}</p>
