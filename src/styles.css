@@ -858,6 +858,14 @@ button:focus-visible {
   color: var(--muted);
 }
 
+/* Labelled scientific name: keep normal case and italics. */
+.bird-sub.bird-sub-sci {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-style: italic;
+}
+
 .bird-family {
   margin-top: 3px;
   font-size: 12.5px;

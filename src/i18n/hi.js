@@ -164,6 +164,7 @@ export default {
   "likely": "संभावित",
   "uncertain": "अनिश्चित",
   "englishName": "अंग्रेज़ी नाम",
+  "scientificName": "वैज्ञानिक नाम",
   "family": "कुल:",
   "consensus": "✓ दोनों मॉडल सहमत हैं",
   "alternatives": "अन्य संभावनाएँ",

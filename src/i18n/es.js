@@ -164,6 +164,7 @@ export default {
   "likely": "Probable",
   "uncertain": "Incierto",
   "englishName": "Nombre inglés",
+  "scientificName": "Nombre científico",
   "family": "Familia:",
   "consensus": "✓ Los dos modelos están de acuerdo",
   "alternatives": "Otras posibilidades",

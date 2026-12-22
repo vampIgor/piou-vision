@@ -164,6 +164,7 @@ export default {
   "likely": "可能",
   "uncertain": "不确定",
   "englishName": "英文名",
+  "scientificName": "学名",
   "family": "科：",
   "consensus": "✓ 两个模型意见一致",
   "alternatives": "其他可能",

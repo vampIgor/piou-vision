@@ -164,6 +164,7 @@ export default {
   "likely": "مرجّح",
   "uncertain": "غير مؤكد",
   "englishName": "الاسم الإنجليزي",
+  "scientificName": "الاسم العلمي",
   "family": "الفصيلة:",
   "consensus": "✓ النموذجان متفقان",
   "alternatives": "احتمالات أخرى",

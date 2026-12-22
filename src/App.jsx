@@ -178,7 +178,25 @@ function BirdMatch({ bird, showNumber }) {
   if (!top) return null;
 
   const name = getSpeciesName(top, language);
-  const subtitle = language === 'fr' ? (top.fr ? top.en || top.sci : t.englishName) : (top.sci !== name ? top.sci : null);
+  // Some records store the scientific name in `en`: treat it as scientific only.
+  const englishName = top.en && top.sci && top.en.toLowerCase() === top.sci.toLowerCase() ? null : top.en;
+  let subtitle = null;
+  let scientificSubtitle = false;
+  if (language === 'fr') {
+    if (top.fr) {
+      if (englishName) {
+        subtitle = englishName;
+      } else if (top.sci) {
+        subtitle = `${t.scientificName}\u00a0: ${top.sci}`;
+        scientificSubtitle = true;
+      }
+    } else {
+      subtitle = t.englishName;
+    }
+  } else if (top.sci && top.sci !== name) {
+    subtitle = `${t.scientificName}\u00a0: ${top.sci}`;
+    scientificSubtitle = true;
+  }
   const family = getFamilyName(top.family, language);
   const level = confidence(top.score, t);
   const alternatives = bird.predictions.slice(1, 3);
@@ -196,7 +214,9 @@ function BirdMatch({ bird, showNumber }) {
         ) : null}
         <div className="bird-title">
           <div className="bird-name">{name}</div>
-          {subtitle ? <div className="bird-sub">{subtitle}</div> : null}
+          {subtitle ? (
+            <div className={`bird-sub${scientificSubtitle ? ' bird-sub-sci' : ''}`}>{subtitle}</div>
+          ) : null}
           {family ? <div className="bird-family">{t.family} {family}</div> : null}
         </div>
         <span className={`conf-chip ${level.tone}`}>
