@@ -66,7 +66,10 @@ bioclipSpecies.forEach((species, index) => {
 let modelsPromise = null;
 let modelsLoaded = false;
 let progressSink = null;
+let downloadStarted = false;
+let downloadProgress = 0;
 const downloadedFiles = new Map();
+const progressListeners = new Set();
 
 // État des 3 « briques » d'IA de Piou : sert à l'indicateur de qualité du site.
 // Une brique échoue sans empêcher les autres de fonctionner.
@@ -83,6 +86,14 @@ export function subscribeModelStatus(listener) {
   statusListeners.add(listener);
   listener({ ...componentStatus });
   return () => statusListeners.delete(listener);
+}
+
+// Download progress is shared by all callers so the home page can show it
+// before any analysis starts.
+export function subscribeModelProgress(listener) {
+  progressListeners.add(listener);
+  listener({ started: downloadStarted, progress: downloadProgress });
+  return () => progressListeners.delete(listener);
 }
 
 function trackComponent(name, promise) {
@@ -102,15 +113,17 @@ function trackComponent(name, promise) {
 }
 
 function reportProgress() {
-  if (!progressSink) return;
-
   let loaded = 0;
   for (const entry of downloadedFiles.values()) loaded += entry.loaded;
 
-  progressSink({
-    phase: 'loading',
-    progress: Math.min(0.99, loaded / EXPECTED_MODEL_BYTES),
-  });
+  if (loaded > 0) downloadStarted = true;
+  downloadProgress = Math.min(0.99, loaded / EXPECTED_MODEL_BYTES);
+  for (const listener of progressListeners) {
+    listener({ started: downloadStarted, progress: downloadProgress });
+  }
+
+  if (!progressSink) return;
+  progressSink({ phase: 'loading', progress: downloadProgress });
 }
 
 function reportFile(file, loaded, total) {

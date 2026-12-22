@@ -120,6 +120,7 @@ export default {
   "creditModel9": "Motor de cálculo de los modelos",
   "creditModel10": "Ejecuta los modelos en formato ONNX con WebAssembly. El archivo .wasm (unos 26 MB) se carga desde jsDelivr, en una versión fija.",
   "contributorsThanks": "Gracias a las personas que contribuyen al proyecto:",
+  "downloadNotice": "Primera vez: hay que descargar unos 135 MB de modelos, una sola vez. Se recomienda usar Wi-Fi. La página puede recargarse una vez para activar el cálculo rápido.",
   "welcomeTitle": "¡Hola! ¿Qué ave es esta?",
   "welcomeText": "Envíame una foto. Detecto el ave y cruzo dos modelos de IA para darte su nombre entre casi 1 000 especies, incluidas las aves de Francia.",
   "welcomeTip": "Para un buen resultado: una foto nítida, con el ave bastante grande en la imagen.",

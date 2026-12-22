@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { analysePhoto, preloadModels, subscribeModelStatus } from './birdEngine.js';
+import { analysePhoto, preloadModels, subscribeModelStatus, subscribeModelProgress } from './birdEngine.js';
 import { SAMPLES } from './data/samples.js';
 import { BirdIcon, ImageIcon, LockIcon, SearchIcon } from './icons.jsx';
 import HowItWorks from './HowItWorks.jsx';
@@ -53,8 +53,9 @@ function BotAvatar() {
   );
 }
 
-function WelcomeCard({ onPick, busy }) {
+function WelcomeCard({ onPick, busy, showDownload, downloadProgress }) {
   const { t } = useI18n();
+  const percent = Math.round(downloadProgress * 100);
   return (
     <div className="row bot-row">
       <BotAvatar />
@@ -66,6 +67,24 @@ function WelcomeCard({ onPick, busy }) {
         <p className="tip">
           {t.welcomeTip}
         </p>
+
+        {showDownload ? (
+          <div className="download-notice">
+            <p>{t.downloadNotice}</p>
+            <div className="download-meter">
+              <span className="download-label">{t.loadingModels} {percent} %</span>
+              <div
+                className="progress"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow={percent}
+              >
+                <span style={{ width: `${Math.max(3, percent)}%` }} />
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         <div className="samples-head">
           <span>{t.noPhoto}</span>{' '}
@@ -417,8 +436,11 @@ export default function App() {
     classifier: 'idle',
     bioclip: 'idle',
   });
+  const [download, setDownload] = useState({ started: false, progress: 0 });
+  const [showDownloadNotice, setShowDownloadNotice] = useState(false);
 
   const busyRef = useRef(false);
+  const downloadRef = useRef({ started: false, progress: 0 });
   const fileInputRef = useRef(null);
   const endRef = useRef(null);
   const idRef = useRef(0);
@@ -431,6 +453,34 @@ export default function App() {
     preloadModels();
     return unsubscribe;
   }, []);
+
+  useEffect(
+    () =>
+      subscribeModelProgress((info) => {
+        downloadRef.current = info;
+        setDownload(info);
+      }),
+    []
+  );
+
+  const modelsPending = QUALITY_BRICKS.some(
+    (brick) => modelStatus[brick.key] === 'idle' || modelStatus[brick.key] === 'loading'
+  );
+
+  // Show the first-use notice only when a real download is under way: cached
+  // models load almost instantly, so the notice must not flash on return visits.
+  useEffect(() => {
+    if (!modelsPending) {
+      setShowDownloadNotice(false);
+      return undefined;
+    }
+    if (showDownloadNotice) return undefined;
+    const timer = setInterval(() => {
+      const info = downloadRef.current;
+      if (info.started && info.progress < 0.9) setShowDownloadNotice(true);
+    }, 300);
+    return () => clearInterval(timer);
+  }, [modelsPending, showDownloadNotice]);
 
   // Navigation entre la discussion et les pages d'information (ancre #/...).
   useEffect(() => {
@@ -757,7 +807,12 @@ export default function App() {
           <div className="stage">
             <main className="panel">
               <div className="chat">
-                <WelcomeCard onPick={handleSample} busy={busy} />
+                <WelcomeCard
+                  onPick={handleSample}
+                  busy={busy}
+                  showDownload={showDownloadNotice}
+                  downloadProgress={download.progress}
+                />
                 {exchange ? (
                   <>
                     {exchange.userImageUrl ? (
