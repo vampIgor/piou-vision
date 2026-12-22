@@ -94,6 +94,16 @@ export default function Credits() {
         <a href="https://www.gbif.org/terms" target="_blank" rel="noreferrer">
           CC BY 4.0
         </a>{p.text15}</p>
+      <p>{p.geoText1}{' '}
+        <a href="https://www.worldbirdnames.org/" target="_blank" rel="noreferrer">
+          IOC World Bird List
+        </a>{p.geoText2}
+        <a href="https://doi.org/10.15468/adtfvf" target="_blank" rel="noreferrer">
+          EBCC Atlas of European Breeding Birds
+        </a>{p.geoText3}
+        <a href="https://www.gbif.org/terms" target="_blank" rel="noreferrer">
+          CC BY 4.0
+        </a>{p.geoText4}</p>
 
       <h3>{p.text16}</h3>
       <p>{p.text17}</p>

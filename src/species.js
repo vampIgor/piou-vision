@@ -1,4 +1,5 @@
 import birdData from './data/birds.json';
+import outsideEuropeData from './data/outsideEurope.json';
 
 const normalize = (value) => value.replace(/\s+/g, ' ').trim().toUpperCase();
 const SMALL_WORDS = new Set(['and', 'of', 'the', 'in', 'a', 'an']);
@@ -35,6 +36,17 @@ export function getSpecies(rawLabel) {
 export function getSpeciesName(species, language = 'fr') {
   if (language === 'fr') return species?.fr || species?.en || species?.sci || 'Oiseau';
   return species?.en || species?.sci || 'Bird';
+}
+
+const OUTSIDE_EUROPE_SPECIES = new Set(outsideEuropeData.species);
+const OUTSIDE_EUROPE_LABELS = new Set(outsideEuropeData.labels);
+
+// True when the species is known to breed outside Europe. The geographic table
+// comes from the IOC World Bird List and the EBCC Atlas of European Breeding Birds.
+export function isOutsideEurope(prediction, label = prediction?.label) {
+  if (!prediction) return false;
+  if (prediction.sci && OUTSIDE_EUROPE_SPECIES.has(prediction.sci)) return true;
+  return Boolean(label) && OUTSIDE_EUROPE_LABELS.has(normalize(label));
 }
 
 // The GBIF family table uses French names ending in -idés; other languages show Latin names.
