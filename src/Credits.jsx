@@ -1,5 +1,9 @@
 import { useI18n } from './i18n/index.jsx';
 
+const CONTRIBUTORS = [
+  { name: 'Pedro Joaquim', handle: 'pedro-joaquim244' },
+];
+
 function getModels(t) {
   return [
     {
@@ -148,6 +152,22 @@ export default function Credits() {
         >
           Freebuff
         </a>{p.text42}</p>
+      <p>
+        {t.contributorsThanks}{' '}
+        {CONTRIBUTORS.map((person, index) => (
+          <span key={person.handle}>
+            {index > 0 ? ', ' : ''}
+            <a
+              href={`https://github.com/${person.handle}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {person.name} (@{person.handle})
+            </a>
+          </span>
+        ))}
+        .
+      </p>
 
       <div className="info-actions">
         <a href="#/reconnaissance">{p.text43}</a>

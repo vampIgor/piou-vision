@@ -119,6 +119,7 @@ export default {
   "creditModel8": "下载模型、缓存模型并执行计算的库。它把界面和 AI 模型连接起来。",
   "creditModel9": "模型计算引擎",
   "creditModel10": "使用 WebAssembly 执行 ONNX 格式的模型。.wasm 文件（约 26 MB）从 jsDelivr 加载，使用固定版本。",
+  "contributorsThanks": "感谢为项目做出贡献的人：",
   "welcomeTitle": "你好！这是什么鸟？",
   "welcomeText": "给我发一张照片。我会找出鸟，再用两个 AI 模型交叉比对，在近 1 000 个物种中告诉你它的名字，其中包括法国的鸟类。",
   "welcomeTip": "为了得到好结果：照片要清晰，鸟在画面中要足够大。",
