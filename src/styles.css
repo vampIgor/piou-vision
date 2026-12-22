@@ -131,7 +131,7 @@ button:focus-visible {
   gap: 8px;
 }
 
-/* Indicateur de qualité : nombre de briques d'IA prêtes. */
+/* Quality indicator: number of AI tools ready. */
 
 .quality-chip {
   display: inline-flex;
@@ -1373,6 +1373,35 @@ button:focus-visible {
   display: block;
   margin-bottom: 2px;
   color: var(--ink);
+}
+
+.info-details {
+  margin: 18px 0 0;
+  padding: 0 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.info-details > summary {
+  cursor: pointer;
+  padding: 13px 0;
+  font-weight: 600;
+  color: var(--green);
+  list-style-position: inside;
+}
+
+.info-details > summary:hover {
+  color: var(--green-mid);
+}
+
+.info-details[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+
+.info-details > p:last-child,
+.info-details > h3:last-child {
+  margin-bottom: 14px;
 }
 
 .info-grid {
