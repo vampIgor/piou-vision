@@ -371,16 +371,16 @@ function HistoryRail({ entries, activeId, busy, onSelect }) {
   );
 }
 
-const QUALITY_BRICKS = [
+const QUALITY_TOOLS = [
   { key: 'detector', label: 'detector' },
   { key: 'classifier', label: 'classifier' },
   { key: 'bioclip', label: 'bioclip' },
 ];
 
 function qualityInfo(status, t) {
-  const ready = QUALITY_BRICKS.filter((brick) => status[brick.key] === 'ready').length;
-  const pending = QUALITY_BRICKS.some(
-    (brick) => status[brick.key] !== 'ready' && status[brick.key] !== 'failed'
+  const ready = QUALITY_TOOLS.filter((tool) => status[tool.key] === 'ready').length;
+  const pending = QUALITY_TOOLS.some(
+    (tool) => status[tool.key] !== 'ready' && status[tool.key] !== 'failed'
   );
 
   if (pending) return { tone: 'loading', label: `${t.qualityPreparing} ${ready}/3` };
@@ -431,8 +431,8 @@ function QualityChip({ status }) {
             {t.qualityDescription}
           </p>
           <ul>
-            {QUALITY_BRICKS.map((brick) => {
-              const state = status[brick.key];
+            {QUALITY_TOOLS.map((tool) => {
+              const state = status[tool.key];
               const stateLabel =
                 state === 'ready'
                   ? t.modelReady
@@ -440,11 +440,11 @@ function QualityChip({ status }) {
                     ? t.modelFailed
                     : t.modelLoading;
               return (
-                <li key={brick.key} className={state}>
+                <li key={tool.key} className={state}>
                   <span className="brick-icon" aria-hidden="true">
                     {state === 'ready' ? '✓' : state === 'failed' ? '✗' : '…'}
                   </span>
-                  <span className="brick-label">{t[brick.label]}</span>
+                  <span className="brick-label">{t[tool.label]}</span>
                   <span className="brick-state">{stateLabel}</span>
                 </li>
               );
@@ -513,8 +513,8 @@ export default function App() {
     };
   }, []);
 
-  const modelsPending = QUALITY_BRICKS.some(
-    (brick) => modelStatus[brick.key] === 'idle' || modelStatus[brick.key] === 'loading'
+  const modelsPending = QUALITY_TOOLS.some(
+    (tool) => modelStatus[tool.key] === 'idle' || modelStatus[tool.key] === 'loading'
   );
 
   // Show the first-use notice only when the model files are not cached yet and
