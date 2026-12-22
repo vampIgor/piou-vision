@@ -178,7 +178,25 @@ function BirdMatch({ bird, showNumber }) {
   if (!top) return null;
 
   const name = getSpeciesName(top, language);
-  const subtitle = language === 'fr' ? (top.fr ? top.en || top.sci : t.englishName) : (top.sci !== name ? top.sci : null);
+  // Some records store the scientific name in `en`: treat it as scientific only.
+  const englishName = top.en && top.sci && top.en.toLowerCase() === top.sci.toLowerCase() ? null : top.en;
+  let subtitle = null;
+  let scientificSubtitle = false;
+  if (language === 'fr') {
+    if (top.fr) {
+      if (englishName) {
+        subtitle = englishName;
+      } else if (top.sci) {
+        subtitle = `${t.scientificName}\u00a0: ${top.sci}`;
+        scientificSubtitle = true;
+      }
+    } else {
+      subtitle = t.englishName;
+    }
+  } else if (top.sci && top.sci !== name) {
+    subtitle = `${t.scientificName}\u00a0: ${top.sci}`;
+    scientificSubtitle = true;
+  }
   const family = getFamilyName(top.family, language);
   const level = confidence(top.score, t);
   const alternatives = bird.predictions.slice(1, 3);
@@ -196,7 +214,9 @@ function BirdMatch({ bird, showNumber }) {
         ) : null}
         <div className="bird-title">
           <div className="bird-name">{name}</div>
-          {subtitle ? <div className="bird-sub">{subtitle}</div> : null}
+          {subtitle ? (
+            <div className={`bird-sub${scientificSubtitle ? ' bird-sub-sci' : ''}`}>{subtitle}</div>
+          ) : null}
           {family ? <div className="bird-family">{t.family} {family}</div> : null}
         </div>
         <span className={`conf-chip ${level.tone}`}>
@@ -306,28 +326,47 @@ function ResultBubble({ result }) {
   );
 }
 
+// A forced result (whole photo, no bird box) or a low score is not a sure identification.
+function isUncertainResult(result) {
+  if (!result?.birds?.length) return false;
+  if (result.forced) return true;
+  return result.birds.every((bird) => (bird.predictions?.[0]?.score ?? 0) < 0.35);
+}
+
 function HistoryRail({ entries, activeId, busy, onSelect }) {
   const { t, language } = useI18n();
+  const activeEntry = entries.find((entry) => entry.id === activeId) || entries[0];
+  const activeLabel = activeEntry ? topBirdLabel(activeEntry.result, language) : '';
+  const activeUncertain = activeEntry ? isUncertainResult(activeEntry.result) : false;
   return (
     <aside className="history-rail" aria-label={t.history}>
-      {entries.map((entry) => {
-        const active = entry.id === activeId;
-        const label = topBirdLabel(entry.result, language);
-        return (
-          <button
-            key={entry.id}
-            type="button"
-            className={`history-thumb${active ? ' is-active' : ''}`}
-            onClick={() => onSelect(entry.id)}
-            disabled={busy}
-            aria-label={`${t.historyReview} ${label}`}
-            aria-current={active ? 'true' : undefined}
-            title={label}
-          >
-            <img src={entry.userImageUrl} alt="" />
-          </button>
-        );
-      })}
+      <p className="history-current">
+        {activeLabel}
+        {activeUncertain ? <span className="history-current-flag"> · {t.uncertain}</span> : null}
+      </p>
+      <div className="history-strip">
+        {entries.map((entry) => {
+          const active = entry.id === activeId;
+          const label = topBirdLabel(entry.result, language);
+          const uncertain = isUncertainResult(entry.result);
+          const accessibleLabel = `${t.historyReview} ${label}${uncertain ? ` (${t.uncertain})` : ''}`;
+          return (
+            <button
+              key={entry.id}
+              type="button"
+              className={`history-thumb${active ? ' is-active' : ''}${uncertain ? ' is-uncertain' : ''}`}
+              onClick={() => onSelect(entry.id)}
+              disabled={busy}
+              aria-label={accessibleLabel}
+              aria-current={active ? 'true' : undefined}
+              title={accessibleLabel}
+            >
+              <img src={entry.userImageUrl} alt="" />
+              {uncertain ? <span className="history-flag" aria-hidden="true">?</span> : null}
+            </button>
+          );
+        })}
+      </div>
     </aside>
   );
 }

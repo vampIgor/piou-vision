@@ -858,6 +858,14 @@ button:focus-visible {
   color: var(--muted);
 }
 
+/* Labelled scientific name: keep normal case and italics. */
+.bird-sub.bird-sub-sci {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  font-style: italic;
+}
+
 .bird-family {
   margin-top: 3px;
   font-size: 12.5px;
@@ -1074,6 +1082,10 @@ button:focus-visible {
 }
 
 .foot-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 4px;
   color: var(--green);
   font-weight: 600;
   text-decoration: none;
@@ -1118,7 +1130,28 @@ button:focus-visible {
   display: none;
 }
 
+.history-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Name of the active thumbnail: shown above the strip on mobile only. */
+.history-current {
+  display: none;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.history-current-flag {
+  color: #a35c0c;
+}
+
 .history-thumb {
+  position: relative;
   flex: 0 0 auto;
   width: 52px;
   height: 52px;
@@ -1134,6 +1167,35 @@ button:focus-visible {
     opacity 0.15s ease,
     border-color 0.15s ease,
     transform 0.15s ease;
+}
+
+/* Uncertain or forced results get a dashed amber border and a "?" badge. */
+.history-thumb.is-uncertain {
+  border-color: #c07a1e;
+  border-style: dashed;
+}
+
+.history-thumb.is-uncertain.is-active {
+  border-color: #c07a1e;
+  box-shadow:
+    0 0 0 2px rgba(192, 122, 30, 0.2),
+    0 10px 18px -12px rgba(31, 74, 58, 0.7);
+}
+
+.history-flag {
+  position: absolute;
+  inset-block-end: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #a35c0c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .history-thumb img {
@@ -1705,13 +1767,32 @@ button:focus-visible {
     order: -1;
     flex: 0 0 auto;
     width: 100%;
-    flex-direction: row;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     justify-content: flex-start;
-    gap: 6px;
+    gap: 4px;
     padding: 0 4px;
+    overflow: visible;
+  }
+
+  .history-current {
+    display: block;
+    padding-inline-start: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .history-strip {
+    flex-direction: row;
+    gap: 6px;
     overflow-x: auto;
     overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .history-strip::-webkit-scrollbar {
+    display: none;
   }
 
   .history-thumb {
@@ -1744,11 +1825,17 @@ button:focus-visible {
 
   .footnote {
     padding: 0 4px;
-    font-size: 10.5px;
+    font-size: 11.5px;
   }
 
   .foot-links {
-    font-size: 11.5px;
+    gap: 4px 10px;
+    font-size: 13.5px;
+  }
+
+  .foot-links a {
+    min-height: 32px;
+    padding: 4px 2px;
   }
 
   .footnote p:not(.model-credits) {
@@ -1756,7 +1843,7 @@ button:focus-visible {
   }
 
   .model-credits {
-    font-size: 9.5px;
+    display: none;
   }
 }
 
