@@ -120,6 +120,7 @@ export default {
   "creditModel9": "Model computation engine",
   "creditModel10": "Runs ONNX models with WebAssembly. The .wasm file (about 26 MB) is loaded from jsDelivr at a fixed version.",
   "contributorsThanks": "Thanks to the people who contribute to the project:",
+  "downloadNotice": "First use: about 135 MB of models to download, only once. Wi-Fi is recommended. The page may reload once to enable fast computation.",
   "welcomeTitle": "Hi! What bird is this?",
   "welcomeText": "Send me a photo. I detect the bird and combine two AI models to identify it among nearly 1,000 species, including birds found in France.",
   "welcomeTip": "For best results, use a sharp photo with the bird clearly visible.",

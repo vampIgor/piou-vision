@@ -120,6 +120,7 @@ export default {
   "creditModel9": "Moteur de calcul des modèles",
   "creditModel10": "Exécute les modèles au format ONNX avec WebAssembly. Le fichier .wasm (environ 26 Mo) est chargé depuis jsDelivr, dans une version figée.",
   "contributorsThanks": "Merci aux personnes qui contribuent au projet :",
+  "downloadNotice": "Première utilisation : environ 135 Mo de modèles à télécharger, une seule fois. Utilise de préférence le Wi-Fi. La page peut se recharger une fois pour activer le calcul rapide.",
   "welcomeTitle": "Coucou ! C’est quoi, cet oiseau ?",
   "welcomeText": "Envoie-moi une photo. Je repère l’oiseau, puis je croise deux modèles d’IA pour te donner son nom parmi près de 1 000 espèces, dont les oiseaux de France.",
   "welcomeTip": "Pour un bon résultat : une photo nette, avec l’oiseau assez grand sur l’image.",
