@@ -1,7 +1,8 @@
 import {
   env,
-  pipeline,
   AutoImageProcessor,
+  AutoModelForImageClassification,
+  AutoModelForObjectDetection,
   CLIPVisionModelWithProjection,
   RawImage,
 } from '@huggingface/transformers';
@@ -62,6 +63,73 @@ bioclipSpecies.forEach((species, index) => {
     labelToSpeciesIndex.set(normalizeLabel(label), index);
   }
 });
+
+// transformers.js `pipeline()` checks `tokenizer_config.json` for every
+// multimodal task, even for image-only models. The detector and the small
+// classifier have no tokenizer, so that check sent two useless 404 requests on
+// load. Load the models and their image processors directly instead (ticket #6).
+async function loadDetector(modelId, options) {
+  const [processor, model] = await Promise.all([
+    AutoImageProcessor.from_pretrained(modelId, options),
+    AutoModelForObjectDetection.from_pretrained(modelId, options),
+  ]);
+
+  const detector = async (input, { threshold = 0.5, percentage = false } = {}) => {
+    const image = await RawImage.read(input);
+    const { pixel_values, pixel_mask } = await processor([image]);
+    const output = await model({ pixel_values, pixel_mask });
+    const imageSizes = percentage ? null : [[image.height, image.width]];
+    const [processed] = processor.post_process_object_detection(output, threshold, imageSizes);
+    const { id2label } = model.config;
+
+    return processed.boxes.map((box, index) => {
+      const values = percentage ? box : box.map((value) => value | 0);
+      const [xmin, ymin, xmax, ymax] = values;
+      return {
+        score: processed.scores[index],
+        label: id2label[processed.classes[index]],
+        box: { xmin, ymin, xmax, ymax },
+      };
+    });
+  };
+  detector.processor = { image_processor: processor };
+  return detector;
+}
+
+async function loadClassifier(modelId, options) {
+  const [processor, model] = await Promise.all([
+    AutoImageProcessor.from_pretrained(modelId, options),
+    AutoModelForImageClassification.from_pretrained(modelId, options),
+  ]);
+
+  return async (input, { top_k = 5 } = {}) => {
+    const image = await RawImage.read(input);
+    const { pixel_values } = await processor([image]);
+    const output = await model({ pixel_values });
+    const batch = output.logits[0] ?? output.logits;
+    const data = batch.data;
+
+    let max = -Infinity;
+    for (let i = 0; i < data.length; i += 1) {
+      if (data[i] > max) max = data[i];
+    }
+    let sum = 0;
+    const probs = new Float32Array(data.length);
+    for (let i = 0; i < data.length; i += 1) {
+      probs[i] = Math.exp(data[i] - max);
+      sum += probs[i];
+    }
+
+    const { id2label } = model.config;
+    return Array.from(probs.keys())
+      .sort((a, b) => probs[b] - probs[a])
+      .slice(0, top_k)
+      .map((index) => ({
+        label: id2label ? (id2label[index] ?? `LABEL_${index}`) : `LABEL_${index}`,
+        score: probs[index] / sum,
+      }));
+  };
+}
 
 let modelsPromise = null;
 let modelsLoaded = false;
@@ -211,7 +279,7 @@ export function loadModels(onProgress) {
     modelsPromise = Promise.all([
       trackComponent(
         'detector',
-        pipeline('object-detection', DETECTOR_MODEL, {
+        loadDetector(DETECTOR_MODEL, {
           dtype: 'q8',
           device: 'wasm',
           progress_callback: (event) => handleModelProgress('detector', event),
@@ -219,7 +287,7 @@ export function loadModels(onProgress) {
       ),
       trackComponent(
         'classifier',
-        pipeline('image-classification', CLASSIFIER_MODEL, {
+        loadClassifier(CLASSIFIER_MODEL, {
           dtype: 'fp32',
           device: 'wasm',
           progress_callback: (event) => handleModelProgress('classifier', event),
