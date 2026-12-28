@@ -485,7 +485,7 @@ export default function App() {
   const busyRef = useRef(false);
   const downloadRef = useRef({ started: false, progress: 0 });
   const fileInputRef = useRef(null);
-  const endRef = useRef(null);
+  const chatRef = useRef(null);
   const idRef = useRef(0);
   const dragDepth = useRef(0);
   const exchangeRef = useRef(null);
@@ -819,8 +819,33 @@ export default function App() {
   const activeEntry = history.find((entry) => entry.id === activeId) || history[0] || null;
   const exchangeKey = exchange ? `${exchange.id}:${exchange.bot.type}` : null;
 
+  // After an identification, scroll the chat to the end of the result. On small
+  // screens the result is taller than the chat: anchor on the first bird card
+  // instead, so the bird name and its confidence stay visible without scrolling.
+  // The result photo is decoded after the render: wait for it before measuring.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    const chat = chatRef.current;
+    if (!chat) return undefined;
+    const scrollToResult = () => {
+      const bottom = chat.scrollHeight - chat.clientHeight;
+      const match = chat.querySelector('.bird-match');
+      let target = bottom;
+      if (match) {
+        const chatTop = chat.getBoundingClientRect().top;
+        const matchTop = match.getBoundingClientRect().top - chatTop + chat.scrollTop;
+        if (matchTop < bottom) {
+          target = Math.max(0, matchTop - 8);
+        }
+      }
+      chat.scrollTo({ top: target, behavior: 'smooth' });
+    };
+    const resultImage = chat.querySelector('.result-media img');
+    if (resultImage && !resultImage.complete) {
+      resultImage.addEventListener('load', scrollToResult, { once: true });
+      return () => resultImage.removeEventListener('load', scrollToResult);
+    }
+    scrollToResult();
+    return undefined;
   }, [exchangeKey, activeEntry?.id]);
 
   return (
@@ -858,7 +883,7 @@ export default function App() {
         {page === 'chat' ? (
           <div className="stage">
             <main className="panel">
-              <div className="chat">
+              <div className="chat" ref={chatRef}>
                 <WelcomeCard
                   onPick={handleSample}
                   busy={busy}
@@ -898,7 +923,6 @@ export default function App() {
                     </div>
                   </>
                 ) : null}
-                <div ref={endRef} />
               </div>
 
               <div className="composer">
