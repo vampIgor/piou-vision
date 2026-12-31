@@ -69,7 +69,7 @@ export default {
     "text71": "科",
     "text72": " 把几个相近的物种归为一类。例如绿头鸭属于 Anatidae（鸭科），这个科还包括鹅和天鹅。游隼属于 Falconidae（隼科）。",
     "text73": "物种 → 科的对照表根据参考分类体系构建",
-    "text75": "（GBIF Backbone Taxonomy，CC BY 4.0 许可）。它覆盖 BioCLIP 列表中的所有物种。对于表中没有的物种（例如只被小型分类器识别出的物种），不显示科。科名以拉丁文显示（Corvidae、Paridae、Sittidae……）。科显示在鸟名下方以及其他可能的旁边。",
+    "text75": "（GBIF Backbone Taxonomy，CC BY 4.0 许可）。它覆盖 BioCLIP 列表中的所有物种以及小型分类器的物种。科名以拉丁文显示（Corvidae、Paridae、Sittidae……）。科显示在鸟名下方以及其他可能的旁边。",
     "text76": "致谢：API 与模型",
     "text77": "返回 Piou"
   },

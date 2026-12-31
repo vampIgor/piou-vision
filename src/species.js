@@ -25,8 +25,8 @@ function prettyEnglish(rawLabel) {
 export function getSpecies(rawLabel) {
   const label = String(rawLabel ?? '');
   const info = birdData[normalize(label)];
-  if (info) return { en: info.en, fr: info.fr || null };
-  return { en: prettyEnglish(label), fr: null };
+  if (info) return { en: info.en, fr: info.fr || null, family: info.family || null };
+  return { en: prettyEnglish(label), fr: null, family: null };
 }
 
 

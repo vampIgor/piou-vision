@@ -69,7 +69,7 @@ export default {
     "text71": "family",
     "text72": " groups several closely related species. For example, the mallard belongs to the Anatidae family, which also includes geese and swans. The peregrine falcon belongs to the Falconidae family.",
     "text73": "The species-to-family table is built using the reference taxonomy from",
-    "text75": "(GBIF Backbone Taxonomy, CC BY 4.0 license). It covers all species in the BioCLIP list. For species absent from the table (for example, a species identified only by the small classifier), no family is displayed. Family names are shown in Latin (Corvidae, Paridae, Sittidae…). The family appears below the bird’s name and next to alternative predictions.",
+    "text75": "(GBIF Backbone Taxonomy, CC BY 4.0 license). It covers all species in the BioCLIP list and those of the small classifier. Family names are shown in Latin (Corvidae, Paridae, Sittidae…). The family appears below the bird’s name and next to alternative predictions.",
     "text76": "Credits: APIs and models",
     "text77": "Back to Piou"
   },

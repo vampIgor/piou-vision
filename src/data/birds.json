@@ -13,7 +13,8 @@
  },
  "AFRICAN CROWNED CRANE": {
   "en": "African Crowned Crane",
-  "fr": "Grue royale"
+  "fr": "Grue royale",
+  "family": "Gruidés"
  },
  "AFRICAN EMERALD CUCKOO": {
   "en": "African Emerald Cuckoo",
@@ -25,7 +26,8 @@
  },
  "AFRICAN OYSTER CATCHER": {
   "en": "African Oyster Catcher",
-  "fr": "Huîtrier de Moquin"
+  "fr": "Huîtrier de Moquin",
+  "family": "Haematopodidés"
  },
  "AFRICAN PIED HORNBILL": {
   "en": "African Pied Hornbill",
@@ -37,7 +39,8 @@
  },
  "ALBATROSS": {
   "en": "Albatross",
-  "fr": "Albatros"
+  "fr": "Albatros",
+  "family": "Diomédéidés"
  },
  "ALBERTS TOWHEE": {
   "en": "Alberts Towhee",
@@ -129,7 +132,8 @@
  },
  "ANTBIRD": {
   "en": "Antbird",
-  "fr": "Fourmilier"
+  "fr": "Fourmilier",
+  "family": "Thamnophilidés"
  },
  "ANTILLEAN EUPHONIA": {
   "en": "Antillean Euphonia",
@@ -153,7 +157,8 @@
  },
  "ASHY THRUSHBIRD": {
   "en": "Ashy Thrushbird",
-  "fr": "Grive cendrée"
+  "fr": "Grive cendrée",
+  "family": "Turdidés"
  },
  "ASIAN CRESTED IBIS": {
   "en": "Asian Crested Ibis",
@@ -161,7 +166,8 @@
  },
  "ASIAN DOLLARD BIRD": {
   "en": "Asian Dollard Bird",
-  "fr": "Rollier oriental"
+  "fr": "Rollier oriental",
+  "family": "Coraciidés"
  },
  "ASIAN GREEN BEE EATER": {
   "en": "Asian Green Bee Eater",
@@ -173,7 +179,8 @@
  },
  "AUCKLAND SHAQ": {
   "en": "Auckland Shaq",
-  "fr": "Cormoran de Auckland"
+  "fr": "Cormoran de Auckland",
+  "family": "Phalacrocoracidés"
  },
  "AUSTRAL CANASTERO": {
   "en": "Austral Canastero",
@@ -185,7 +192,8 @@
  },
  "AVADAVAT": {
   "en": "Avadavat",
-  "fr": "Bengali rouge"
+  "fr": "Bengali rouge",
+  "family": "Estrildidés"
  },
  "AZARAS SPINETAIL": {
   "en": "Azaras Spinetail",
@@ -201,7 +209,8 @@
  },
  "AZURE TANAGER": {
   "en": "Azure Tanager",
-  "fr": "Tangara à épaulettes bleues"
+  "fr": "Tangara à épaulettes bleues",
+  "family": "Thraupidés"
  },
  "AZURE TIT": {
   "en": "Azure Tit",
@@ -217,7 +226,8 @@
  },
  "BALD IBIS": {
   "en": "Bald Ibis",
-  "fr": "Ibis chauve"
+  "fr": "Ibis chauve",
+  "family": "Threskiornithidés"
  },
  "BALI STARLING": {
   "en": "Bali Starling",
@@ -241,7 +251,8 @@
  },
  "BANDED PITA": {
   "en": "Banded Pita",
-  "fr": null
+  "fr": null,
+  "family": "Pittidés"
  },
  "BANDED STILT": {
   "en": "Banded Stilt",
@@ -289,7 +300,8 @@
  },
  "BIRD OF PARADISE": {
   "en": "Bird of Paradise",
-  "fr": "Oiseau de paradis"
+  "fr": "Oiseau de paradis",
+  "family": "Paradisaeidés"
  },
  "BLACK AND YELLOW BROADBILL": {
   "en": "Black and Yellow Broadbill",
@@ -305,7 +317,8 @@
  },
  "BLACK COCKATO": {
   "en": "Black Cockato",
-  "fr": "Cacatoès à rectrices blanches"
+  "fr": "Cacatoès à rectrices blanches",
+  "family": "Cacatuidés"
  },
  "BLACK FACED SPOONBILL": {
   "en": "Black Faced Spoonbill",
@@ -317,7 +330,8 @@
  },
  "BLACK HEADED CAIQUE": {
   "en": "Black Headed Caique",
-  "fr": "Caïque maïpouri"
+  "fr": "Caïque maïpouri",
+  "family": "Psittacidés"
  },
  "BLACK NECKED STILT": {
   "en": "Black Necked Stilt",
@@ -333,7 +347,8 @@
  },
  "BLACK TAIL CRAKE": {
   "en": "Black Tail Crake",
-  "fr": "Marouette bicolore"
+  "fr": "Marouette bicolore",
+  "family": "Rallidés"
  },
  "BLACK THROATED BUSHTIT": {
   "en": "Black Throated Bushtit",
@@ -345,7 +360,8 @@
  },
  "BLACK THROATED WARBLER": {
   "en": "Black Throated Warbler",
-  "fr": "Paruline bleue"
+  "fr": "Paruline bleue",
+  "family": "Parulidés"
  },
  "BLACK VENTED SHEARWATER": {
   "en": "Black Vented Shearwater",
@@ -369,11 +385,13 @@
  },
  "BLACKBURNIAM WARBLER": {
   "en": "Blackburniam Warbler",
-  "fr": "Paruline à gorge orangée"
+  "fr": "Paruline à gorge orangée",
+  "family": "Parulidés"
  },
  "BLONDE CRESTED WOODPECKER": {
   "en": "Blonde Crested Woodpecker",
-  "fr": "Pic ocré"
+  "fr": "Pic ocré",
+  "family": "Picidés"
  },
  "BLOOD PHEASANT": {
   "en": "Blood Pheasant",
@@ -381,7 +399,8 @@
  },
  "BLUE COAU": {
   "en": "Blue Coau",
-  "fr": "Coua bleu"
+  "fr": "Coua bleu",
+  "family": "Cuculidés"
  },
  "BLUE DACNIS": {
   "en": "Blue Dacnis",
@@ -397,7 +416,8 @@
  },
  "BLUE GROUSE": {
   "en": "Blue Grouse",
-  "fr": "Tétras sombre"
+  "fr": "Tétras sombre",
+  "family": "Phasianidés"
  },
  "BLUE HERON": {
   "en": "Blue Heron",
@@ -405,7 +425,8 @@
  },
  "BLUE MALKOHA": {
   "en": "Blue Malkoha",
-  "fr": "Malcoha à bec jaune"
+  "fr": "Malcoha à bec jaune",
+  "family": "Cuculidés"
  },
  "BLUE THROATED PIPING GUAN": {
   "en": "Blue Throated Piping Guan",
@@ -429,11 +450,13 @@
  },
  "BORNEAN PHEASANT": {
   "en": "Bornean Pheasant",
-  "fr": "Éperonnier de Bornéo"
+  "fr": "Éperonnier de Bornéo",
+  "family": "Phasianidés"
  },
  "BRANDT CORMARANT": {
   "en": "Brandt Cormarant",
-  "fr": "Cormoran de Brandt"
+  "fr": "Cormoran de Brandt",
+  "family": "Phalacrocoracidés"
  },
  "BREWERS BLACKBIRD": {
   "en": "Brewers Blackbird",
@@ -441,7 +464,8 @@
  },
  "BROWN CREPPER": {
   "en": "Brown Crepper",
-  "fr": "Grimpereau brun"
+  "fr": "Grimpereau brun",
+  "family": "Certhiidés"
  },
  "BROWN HEADED COWBIRD": {
   "en": "Brown Headed Cowbird",
@@ -469,7 +493,8 @@
  },
  "BUSH TURKEY": {
   "en": "Bush Turkey",
-  "fr": "Talégalle de Latham"
+  "fr": "Talégalle de Latham",
+  "family": "Mégapodiidés"
  },
  "CAATINGA CACHOLOTE": {
   "en": "Caatinga Cacholote",
@@ -541,7 +566,8 @@
  },
  "CASSOWARY": {
   "en": "Cassowary",
-  "fr": "Casoar"
+  "fr": "Casoar",
+  "family": "Casuariidés"
  },
  "CEDAR WAXWING": {
   "en": "Cedar Waxwing",
@@ -553,7 +579,8 @@
  },
  "CHARA DE COLLAR": {
   "en": "Chara De Collar",
-  "fr": "Geai à collier"
+  "fr": "Geai à collier",
+  "family": "Corvidés"
  },
  "CHATTERING LORY": {
   "en": "Chattering Lory",
@@ -561,7 +588,8 @@
  },
  "CHESTNET BELLIED EUPHONIA": {
   "en": "Chestnet Bellied Euphonia",
-  "fr": "Organiste à ventre marron"
+  "fr": "Organiste à ventre marron",
+  "family": "Fringillidés"
  },
  "CHESTNUT WINGED CUCKOO": {
   "en": "Chestnut Winged Cuckoo",
@@ -613,7 +641,8 @@
  },
  "COCKATOO": {
   "en": "Cockatoo",
-  "fr": "Kakatoès"
+  "fr": "Kakatoès",
+  "family": "Cacatuidés"
  },
  "COLLARED ARACARI": {
   "en": "Collared Aracari",
@@ -693,7 +722,8 @@
  },
  "CRESTED NUTHATCH": {
   "en": "Crested Nuthatch",
-  "fr": "Sittelle à poitrine blanche"
+  "fr": "Sittelle à poitrine blanche",
+  "family": "Sittidés"
  },
  "CRESTED OROPENDOLA": {
   "en": "Crested Oropendola",
@@ -705,7 +735,8 @@
  },
  "CRESTED SHRIKETIT": {
   "en": "Crested Shriketit",
-  "fr": "Falconelle à casque"
+  "fr": "Falconelle à casque",
+  "family": "Pachycephalidés"
  },
  "CRESTED WOOD PARTRIDGE": {
   "en": "Crested Wood Partridge",
@@ -721,7 +752,8 @@
  },
  "CROW": {
   "en": "Crow",
-  "fr": "Corneille"
+  "fr": "Corneille",
+  "family": "Corvidés"
  },
  "CUBAN TODY": {
   "en": "Cuban Tody",
@@ -733,11 +765,13 @@
  },
  "CURL CRESTED ARACURI": {
   "en": "Curl Crested Aracuri",
-  "fr": "Araçari de Beauharnais"
+  "fr": "Araçari de Beauharnais",
+  "family": "Ramphastidés"
  },
  "D-ARNAUDS BARBET": {
   "en": "D-Arnauds Barbet",
-  "fr": "Barbican d'Arnaud"
+  "fr": "Barbican d'Arnaud",
+  "family": "Lybiidés"
  },
  "DALMATIAN PELICAN": {
   "en": "Dalmatian Pelican",
@@ -765,7 +799,8 @@
  },
  "DOUBLE BRESTED CORMARANT": {
   "en": "Double Brested Cormarant",
-  "fr": "Cormoran à aigrettes"
+  "fr": "Cormoran à aigrettes",
+  "family": "Phalacrocoracidés"
  },
  "DOUBLE EYED FIG PARROT": {
   "en": "Double Eyed Fig Parrot",
@@ -789,7 +824,8 @@
  },
  "EARED PITA": {
   "en": "Eared Pita",
-  "fr": "Brève ornée"
+  "fr": "Brève ornée",
+  "family": "Pittidés"
  },
  "EASTERN BLUEBIRD": {
   "en": "Eastern Bluebird",
@@ -817,7 +853,8 @@
  },
  "EASTERN WIP POOR WILL": {
   "en": "Eastern Wip Poor Will",
-  "fr": "Engoulevent bois-pourri"
+  "fr": "Engoulevent bois-pourri",
+  "family": "Caprimulgidés"
  },
  "EASTERN YELLOW ROBIN": {
   "en": "Eastern Yellow Robin",
@@ -881,7 +918,8 @@
  },
  "FAIRY BLUEBIRD": {
   "en": "Fairy Bluebird",
-  "fr": "Irena"
+  "fr": "Irena",
+  "family": "Irénidés"
  },
  "FAIRY PENGUIN": {
   "en": "Fairy Penguin",
@@ -917,7 +955,8 @@
  },
  "FLAME TANAGER": {
   "en": "Flame Tanager",
-  "fr": "Piranga à dos rayé"
+  "fr": "Piranga à dos rayé",
+  "family": "Cardinalidés"
  },
  "FOREST WAGTAIL": {
   "en": "Forest Wagtail",
@@ -925,11 +964,13 @@
  },
  "FRIGATE": {
   "en": "Frigate",
-  "fr": "Frégate"
+  "fr": "Frégate",
+  "family": "Frégatidés"
  },
  "FRILL BACK PIGEON": {
   "en": "Frill Back Pigeon",
-  "fr": "Pigeon domestique"
+  "fr": "Pigeon domestique",
+  "family": "Columbidés"
  },
  "GAMBELS QUAIL": {
   "en": "Gambels Quail",
@@ -957,11 +998,13 @@
  },
  "GOLD WING WARBLER": {
   "en": "Gold Wing Warbler",
-  "fr": "Paruline à ailes dorées"
+  "fr": "Paruline à ailes dorées",
+  "family": "Parulidés"
  },
  "GOLDEN BOWER BIRD": {
   "en": "Golden Bower Bird",
-  "fr": "Jardinier de Newton"
+  "fr": "Jardinier de Newton",
+  "family": "Ptilonorhynchidés"
  },
  "GOLDEN CHEEKED WARBLER": {
   "en": "Golden Cheeked Warbler",
@@ -969,7 +1012,8 @@
  },
  "GOLDEN CHLOROPHONIA": {
   "en": "Golden Chlorophonia",
-  "fr": null
+  "fr": null,
+  "family": "Fringillidés"
  },
  "GOLDEN EAGLE": {
   "en": "Golden Eagle",
@@ -1057,11 +1101,13 @@
  },
  "GREEN MAGPIE": {
   "en": "Green Magpie",
-  "fr": "Pirolle verte"
+  "fr": "Pirolle verte",
+  "family": "Corvidés"
  },
  "GREEN WINGED DOVE": {
   "en": "Green Winged Dove",
-  "fr": "Colombine turvert"
+  "fr": "Colombine turvert",
+  "family": "Columbidés"
  },
  "GREY CUCKOOSHRIKE": {
   "en": "Grey Cuckooshrike",
@@ -1081,7 +1127,8 @@
  },
  "GROVED BILLED ANI": {
   "en": "Groved Billed Ani",
-  "fr": "Ani à bec cannelé"
+  "fr": "Ani à bec cannelé",
+  "family": "Cuculidés"
  },
  "GUINEA TURACO": {
   "en": "Guinea Turaco",
@@ -1089,7 +1136,8 @@
  },
  "GUINEAFOWL": {
   "en": "Guineafowl",
-  "fr": "Pintade"
+  "fr": "Pintade",
+  "family": "Numididés"
  },
  "GURNEYS PITTA": {
   "en": "Gurneys Pitta",
@@ -1149,7 +1197,8 @@
  },
  "HOOPOES": {
   "en": "Hoopoes",
-  "fr": "Huppe"
+  "fr": "Huppe",
+  "family": "Upupidés"
  },
  "HORNED GUAN": {
   "en": "Horned Guan",
@@ -1185,7 +1234,8 @@
  },
  "IMPERIAL SHAQ": {
   "en": "Imperial Shaq",
-  "fr": "Cormoran impérial"
+  "fr": "Cormoran impérial",
+  "family": "Phalacrocoracidés"
  },
  "INCA TERN": {
   "en": "Inca Tern",
@@ -1229,7 +1279,8 @@
  },
  "IWI": {
   "en": "Iwi",
-  "fr": "Iwi"
+  "fr": "Iwi",
+  "family": "Fringillidés"
  },
  "JABIRU": {
   "en": "Jabiru",
@@ -1241,7 +1292,8 @@
  },
  "JACOBIN PIGEON": {
   "en": "Jacobin Pigeon",
-  "fr": "Pigeon biset"
+  "fr": "Pigeon biset",
+  "family": "Columbidés"
  },
  "JANDAYA PARAKEET": {
   "en": "Jandaya Parakeet",
@@ -1281,7 +1333,8 @@
  },
  "KIWI": {
   "en": "Kiwi",
-  "fr": "Kiwi"
+  "fr": "Kiwi",
+  "family": "Apterygidés"
  },
  "KNOB BILLED DUCK": {
   "en": "Knob Billed Duck",
@@ -1309,7 +1362,8 @@
  },
  "LILAC ROLLER": {
   "en": "Lilac Roller",
-  "fr": "Rollier à longs brins"
+  "fr": "Rollier à longs brins",
+  "family": "Coraciidés"
  },
  "LIMPKIN": {
   "en": "Limpkin",
@@ -1329,7 +1383,8 @@
  },
  "LOONEY BIRDS": {
   "en": "Looney Birds",
-  "fr": null
+  "fr": null,
+  "family": "Gaviidés"
  },
  "LUCIFER HUMMINGBIRD": {
   "en": "Lucifer Hummingbird",
@@ -1341,7 +1396,8 @@
  },
  "MALABAR HORNBILL": {
   "en": "Malabar Hornbill",
-  "fr": "Calao gris"
+  "fr": "Calao gris",
+  "family": "Bucérotidés"
  },
  "MALACHITE KINGFISHER": {
   "en": "Malachite Kingfisher",
@@ -1361,7 +1417,8 @@
  },
  "MANDRIN DUCK": {
   "en": "Mandrin Duck",
-  "fr": "Canard mandarin"
+  "fr": "Canard mandarin",
+  "family": "Anatidés"
  },
  "MANGROVE CUCKOO": {
   "en": "Mangrove Cuckoo",
@@ -1405,7 +1462,8 @@
  },
  "MYNA": {
   "en": "Myna",
-  "fr": "Martin triste"
+  "fr": "Martin triste",
+  "family": "Sturnidés"
  },
  "NICOBAR PIGEON": {
   "en": "Nicobar Pigeon",
@@ -1477,7 +1535,8 @@
  },
  "ORANGE BRESTED BUNTING": {
   "en": "Orange Brested Bunting",
-  "fr": "Passerin arc-en-ciel"
+  "fr": "Passerin arc-en-ciel",
+  "family": "Cardinalidés"
  },
  "ORIENTAL BAY OWL": {
   "en": "Oriental Bay Owl",
@@ -1501,7 +1560,8 @@
  },
  "OYSTER CATCHER": {
   "en": "Oyster Catcher",
-  "fr": "Huîtrier"
+  "fr": "Huîtrier",
+  "family": "Haematopodidés"
  },
  "PAINTED BUNTING": {
   "en": "Painted Bunting",
@@ -1521,7 +1581,8 @@
  },
  "PARAKETT AUKLET": {
   "en": "Parakett Auklet",
-  "fr": "Starique perroquet"
+  "fr": "Starique perroquet",
+  "family": "Alcidés"
  },
  "PARUS MAJOR": {
   "en": "Great Tit",
@@ -1541,7 +1602,8 @@
  },
  "PHAINOPEPLA": {
   "en": "Phainopepla",
-  "fr": "Phénopèple luisant"
+  "fr": "Phénopèple luisant",
+  "family": "Ptilogonatidés"
  },
  "PHILIPPINE EAGLE": {
   "en": "Philippine Eagle",
@@ -1605,11 +1667,13 @@
  },
  "RED BEARDED BEE EATER": {
   "en": "Red Bearded Bee Eater",
-  "fr": "Guêpier à fraise"
+  "fr": "Guêpier à fraise",
+  "family": "Méropidés"
  },
  "RED BELLIED PITTA": {
   "en": "Red Bellied Pitta",
-  "fr": "Brève à ventre rouge"
+  "fr": "Brève à ventre rouge",
+  "family": "Pittidés"
  },
  "RED BILLED TROPICBIRD": {
   "en": "Red Billed Tropicbird",
@@ -1637,7 +1701,8 @@
  },
  "RED HEADED DUCK": {
   "en": "Red Headed Duck",
-  "fr": "Fuligule à tête rouge"
+  "fr": "Fuligule à tête rouge",
+  "family": "Anatidés"
  },
  "RED HEADED WOODPECKER": {
   "en": "Red Headed Woodpecker",
@@ -1665,7 +1730,8 @@
  },
  "RED TAILED THRUSH": {
   "en": "Red Tailed Thrush",
-  "fr": null
+  "fr": null,
+  "family": "Turdidés"
  },
  "RED WINGED BLACKBIRD": {
   "en": "Red Winged Blackbird",
@@ -1673,7 +1739,8 @@
  },
  "RED WISKERED BULBUL": {
   "en": "Red Wiskered Bulbul",
-  "fr": "Bulbul orphée"
+  "fr": "Bulbul orphée",
+  "family": "Pycnonotidés"
  },
  "REGENT BOWERBIRD": {
   "en": "Regent Bowerbird",
@@ -1693,7 +1760,8 @@
  },
  "ROSE BREASTED COCKATOO": {
   "en": "Rose Breasted Cockatoo",
-  "fr": "Cacatoès rosalbin"
+  "fr": "Cacatoès rosalbin",
+  "family": "Cacatuidés"
  },
  "ROSE BREASTED GROSBEAK": {
   "en": "Rose Breasted Grosbeak",
@@ -1713,7 +1781,8 @@
  },
  "ROYAL FLYCATCHER": {
   "en": "Royal Flycatcher",
-  "fr": "Porte-éventail de Swainson"
+  "fr": "Porte-éventail de Swainson",
+  "family": "Tyrannidés"
  },
  "RUBY CROWNED KINGLET": {
   "en": "Ruby Crowned Kinglet",
@@ -1729,7 +1798,8 @@
  },
  "RUDY KINGFISHER": {
   "en": "Rudy Kingfisher",
-  "fr": "Martin-chasseur violet"
+  "fr": "Martin-chasseur violet",
+  "family": "Alcédinidés"
  },
  "RUFOUS KINGFISHER": {
   "en": "Rufous Kingfisher",
@@ -1737,15 +1807,18 @@
  },
  "RUFOUS TREPE": {
   "en": "Rufous Trepe",
-  "fr": "Témia vagabonde"
+  "fr": "Témia vagabonde",
+  "family": "Corvidés"
  },
  "RUFUOS MOTMOT": {
   "en": "Rufuos Motmot",
-  "fr": "Motmot roux"
+  "fr": "Motmot roux",
+  "family": "Momotidés"
  },
  "SAMATRAN THRUSH": {
   "en": "Samatran Thrush",
-  "fr": null
+  "fr": null,
+  "family": "Turdidés"
  },
  "SAND MARTIN": {
   "en": "Sand Martin",
@@ -1765,7 +1838,8 @@
  },
  "SCARLET CROWNED FRUIT DOVE": {
   "en": "Scarlet Crowned Fruit Dove",
-  "fr": "Ptilope de Henderson"
+  "fr": "Ptilope de Henderson",
+  "family": "Columbidés"
  },
  "SCARLET FACED LIOCICHLA": {
   "en": "Scarlet Faced Liocichla",
@@ -1833,7 +1907,8 @@
  },
  "SPOON BILED SANDPIPER": {
   "en": "Spoon Biled Sandpiper",
-  "fr": "Bécasseau spatule"
+  "fr": "Bécasseau spatule",
+  "family": "Scolopacidés"
  },
  "SPOTTED CATBIRD": {
   "en": "Spotted Catbird",
@@ -1853,7 +1928,8 @@
  },
  "STEAMER DUCK": {
   "en": "Steamer Duck",
-  "fr": "Canard à vapeur"
+  "fr": "Canard à vapeur",
+  "family": "Anatidés"
  },
  "STORK BILLED KINGFISHER": {
   "en": "Stork Billed Kingfisher",
@@ -1869,11 +1945,13 @@
  },
  "STRIPPED MANAKIN": {
   "en": "Stripped Manakin",
-  "fr": null
+  "fr": null,
+  "family": "Pipridés"
  },
  "STRIPPED SWALLOW": {
   "en": "Stripped Swallow",
-  "fr": "Hirondelle striée"
+  "fr": "Hirondelle striée",
+  "family": "Hirundinidés"
  },
  "SUNBITTERN": {
   "en": "Sunbittern",
@@ -1893,7 +1971,8 @@
  },
  "TAILORBIRD": {
   "en": "Tailorbird",
-  "fr": "Couturière"
+  "fr": "Couturière",
+  "family": "Cisticolidés"
  },
  "TAIWAN MAGPIE": {
   "en": "Taiwan Magpie",
@@ -1905,7 +1984,8 @@
  },
  "TASMANIAN HEN": {
   "en": "Tasmanian Hen",
-  "fr": "Gallinule de Tasmanie"
+  "fr": "Gallinule de Tasmanie",
+  "family": "Rallidés"
  },
  "TAWNY FROGMOUTH": {
   "en": "Tawny Frogmouth",
@@ -1913,7 +1993,8 @@
  },
  "TEAL DUCK": {
   "en": "Teal Duck",
-  "fr": "Sarcelle d'hiver"
+  "fr": "Sarcelle d'hiver",
+  "family": "Anatidés"
  },
  "TIT MOUSE": {
   "en": "Tit Mouse",
@@ -1921,7 +2002,8 @@
  },
  "TOUCHAN": {
   "en": "Touchan",
-  "fr": "Toucan"
+  "fr": "Toucan",
+  "family": "Ramphastidés"
  },
  "TOWNSENDS WARBLER": {
   "en": "Townsends Warbler",
@@ -1949,11 +2031,13 @@
  },
  "TURQUOISE MOTMOT": {
   "en": "Turquoise Motmot",
-  "fr": "Motmot à sourcils bleus"
+  "fr": "Motmot à sourcils bleus",
+  "family": "Momotidés"
  },
  "UMBRELLA BIRD": {
   "en": "Umbrella Bird",
-  "fr": "Coracine"
+  "fr": "Coracine",
+  "family": "Cotingidés"
  },
  "VARIED THRUSH": {
   "en": "Varied Thrush",
@@ -1965,7 +2049,8 @@
  },
  "VENEZUELIAN TROUPIAL": {
   "en": "Venezuelian Troupial",
-  "fr": "Oriole troupiale"
+  "fr": "Oriole troupiale",
+  "family": "Ictéridés"
  },
  "VERDIN": {
   "en": "Verdin",
@@ -2033,7 +2118,8 @@
  },
  "WHITE CRESTED HORNBILL": {
   "en": "White Crested Hornbill",
-  "fr": "Calao à crête blanche"
+  "fr": "Calao à crête blanche",
+  "family": "Bucérotidés"
  },
  "WHITE EARED HUMMINGBIRD": {
   "en": "White Eared Hummingbird",
@@ -2089,7 +2175,8 @@
  },
  "YELLOW CACIQUE": {
   "en": "Yellow Cacique",
-  "fr": "Cassique cul-jaune"
+  "fr": "Cassique cul-jaune",
+  "family": "Ictéridés"
  },
  "YELLOW HEADED BLACKBIRD": {
   "en": "Yellow Headed Blackbird",

@@ -69,7 +69,7 @@ export default {
     "text71": "famille",
     "text72": " regroupe plusieurs espèces proches. Par exemple, le Canard colvert est une espèce de la famille des Anatidés, qui compte aussi les oies et les cygnes. Le Faucon pèlerin, lui, appartient à la famille des Falconidés.",
     "text73": "La table espèce → famille est construite à partir de la taxonomie de référence",
-    "text75": "(GBIF Backbone Taxonomy, licence CC BY 4.0). Elle couvre toutes les espèces de la liste BioCLIP. Pour une espèce absente de la table (par exemple une espèce reconnue par le seul petit classifieur), aucune famille n’est affichée. Les noms français des familles sont les noms d’usage (Corvidés, Paridés, Sittidés…) ou leur forme française en « -idés ». La famille s’affiche sous le nom de l’oiseau et à côté des autres possibilités.",
+    "text75": "(GBIF Backbone Taxonomy, licence CC BY 4.0). Elle couvre toutes les espèces de la liste BioCLIP et celles du petit classifieur. Les noms français des familles sont les noms d’usage (Corvidés, Paridés, Sittidés…) ou leur forme française en « -idés ». La famille s’affiche sous le nom de l’oiseau et à côté des autres possibilités.",
     "text76": "Crédits : API et modèles",
     "text77": "Retour à Piou"
   },
