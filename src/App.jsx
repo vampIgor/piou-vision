@@ -364,8 +364,11 @@ function HistoryRail({ entries, activeId, busy, onSelect }) {
               aria-current={active ? 'true' : undefined}
               title={accessibleLabel}
             >
-              <img src={entry.userImageUrl} alt="" />
-              {uncertain ? <span className="history-flag" aria-hidden="true">?</span> : null}
+              <span className="history-frame">
+                <img src={entry.userImageUrl} alt="" />
+                {uncertain ? <span className="history-flag" aria-hidden="true">?</span> : null}
+              </span>
+              <span className="history-name" aria-hidden="true">{label}</span>
             </button>
           );
         })}
