@@ -496,7 +496,7 @@ async function classifySmall(classifier, input) {
       sci: null,
       en: species.en,
       fr: species.fr,
-      family: null,
+      family: species.family || null,
       score: prediction.score,
       speciesIndex: labelToSpeciesIndex.has(normalized)
         ? labelToSpeciesIndex.get(normalized)
@@ -592,7 +592,7 @@ function fusePredictions(small, bioclip) {
       sci: null,
       en: prediction.en,
       fr: prediction.fr,
-      family: null,
+      family: prediction.family || null,
       score: SMALL_WEIGHT * prediction.score,
     });
   }

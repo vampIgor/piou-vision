@@ -69,7 +69,7 @@ export default {
     "text71": "família",
     "text72": " reúne várias espécies próximas. Por exemplo, o pato-real é uma espécie da família Anatidae, que também inclui gansos e cisnes. O falcão-peregrino pertence à família Falconidae.",
     "text73": "A tabela espécie → família é construída a partir da taxonomia de referência",
-    "text75": "(GBIF Backbone Taxonomy, licença CC BY 4.0). Cobre todas as espécies da lista BioCLIP. Para uma espécie ausente da tabela (por exemplo, uma espécie reconhecida apenas pelo pequeno classificador), não é mostrada nenhuma família. Os nomes das famílias são mostrados em latim (Corvidae, Paridae, Sittidae…). A família aparece sob o nome da ave e ao lado das outras possibilidades.",
+    "text75": "(GBIF Backbone Taxonomy, licença CC BY 4.0). Cobre todas as espécies da lista BioCLIP e as do pequeno classificador. Os nomes das famílias são mostrados em latim (Corvidae, Paridae, Sittidae…). A família aparece sob o nome da ave e ao lado das outras possibilidades.",
     "text76": "Créditos: API e modelos",
     "text77": "Voltar ao Piou"
   },

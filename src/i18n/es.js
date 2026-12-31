@@ -69,7 +69,7 @@ export default {
     "text71": "familia",
     "text72": " agrupa varias especies cercanas. Por ejemplo, el ánade azulón es una especie de la familia Anatidae, que también incluye gansos y cisnes. El halcón peregrino pertenece a la familia Falconidae.",
     "text73": "La tabla especie → familia se construye a partir de la taxonomía de referencia",
-    "text75": "(GBIF Backbone Taxonomy, licencia CC BY 4.0). Cubre todas las especies de la lista BioCLIP. Para una especie ausente de la tabla (por ejemplo, una especie reconocida solo por el pequeño clasificador), no se muestra ninguna familia. Los nombres de familia se muestran en latín (Corvidae, Paridae, Sittidae…). La familia aparece bajo el nombre del ave y junto a las otras posibilidades.",
+    "text75": "(GBIF Backbone Taxonomy, licencia CC BY 4.0). Cubre todas las especies de la lista BioCLIP y las del pequeño clasificador. Los nombres de familia se muestran en latín (Corvidae, Paridae, Sittidae…). La familia aparece bajo el nombre del ave y junto a las otras posibilidades.",
     "text76": "Créditos: API y modelos",
     "text77": "Volver a Piou"
   },
